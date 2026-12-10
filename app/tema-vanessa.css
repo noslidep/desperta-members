@@ -417,7 +417,7 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
 @keyframes vvAbSai{to{opacity:0;visibility:hidden;transform:scale(1.03)}}
 @media(prefers-reduced-motion:reduce){.vv-abertura{display:none!important}}
 
-/* ---------- V1.24 — Ícones próprios (angular, da águia) ---------- */
+/* ---------- V1.24 — Ícones próprios (contorno + detalhe dourado) ---------- */
 .vv-voltar,.vv-link-icone,.vv-evento-card-link{display:inline-flex;align-items:center;gap:6px}
 .vv-voltar-aula{margin:0 0 12px;min-height:44px;font-weight:500}
 .app-shell .btn svg{flex:none}
