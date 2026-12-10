@@ -226,3 +226,74 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
 :is(.app-shell,.login-page) .field input:-webkit-autofill,
 :is(.app-shell,.login-page) .field input:-webkit-autofill:hover,
 :is(.app-shell,.login-page) .field input:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 1000px #0a1a2e inset;transition:background-color 9999s ease-out}
+
+/* ---------- V1.17 — Vitrine dos eventos presenciais ---------- */
+.vv-eventos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.vv-evento-card{display:flex;flex-direction:column;overflow:hidden;border-radius:18px;padding:0;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.vv-evento-card:hover{border-color:var(--vv-ouro);transform:translateY(-2px)}
+.vv-evento-card-capa{position:relative;aspect-ratio:16/10;background:radial-gradient(ellipse at 50% 0%,rgba(229,171,74,.14),transparent 65%),linear-gradient(160deg,var(--vv-marinho-2),var(--vv-marinho))}
+.vv-evento-card-capa img{object-fit:cover}
+.vv-evento-card-capa.so-logo{display:flex;align-items:center;justify-content:center;padding:26px}
+.vv-evento-card-logo{width:72%!important;height:auto!important;object-fit:contain}
+.vv-evento-card-info{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.vv-evento-card-info h4{font-family:var(--vv-titulo);font-style:italic;font-weight:600;font-size:26px;line-height:1.1;margin:2px 0 0;color:var(--vv-texto)}
+.vv-evento-card-info p{margin:0;font-size:14px;line-height:1.5}
+.vv-evento-card-link{margin-top:auto;padding-top:10px;color:var(--vv-ouro);font-size:13px;font-weight:600;letter-spacing:.04em}
+.vv-evento-data{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--vv-ouro);border:1px solid var(--vv-linha);border-radius:999px;padding:6px 12px}
+.vv-evento-data.em-breve{color:var(--vv-texto-2);border-color:var(--vv-linha-fria)}
+.vv-evento-data.grande{flex-direction:column;align-items:flex-start;gap:2px;border-radius:14px;padding:12px 18px;font-size:16px}
+.vv-evento-data.grande b{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--vv-texto-2)}
+
+.vv-voltar{display:inline-block;color:var(--vv-texto-2);font-size:14px;margin-bottom:18px;text-decoration:none}
+.vv-voltar:hover{color:var(--vv-ouro)}
+.vv-vitrine-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border-radius:22px;overflow:hidden;border:1px solid var(--vv-linha);background:radial-gradient(ellipse at 0% 0%,rgba(229,171,74,.12),transparent 55%),linear-gradient(135deg,var(--vv-marinho-2),var(--vv-marinho) 75%)}
+.vv-vitrine-hero:not(:has(.vv-vitrine-hero-foto)){grid-template-columns:1fr}
+.vv-vitrine-hero-txt{padding:40px 44px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.vv-vitrine-logo{width:240px!important;height:auto!important;object-fit:contain;margin-bottom:6px}
+.vv-vitrine-hero h2{font-family:var(--vv-titulo);font-style:italic;font-weight:600;font-size:40px;line-height:1.12;margin:0;color:var(--vv-texto);max-width:620px}
+.vv-vitrine-hero .btn{min-height:50px;padding:14px 26px;margin-top:6px}
+.vv-vitrine-hero-foto{position:relative;min-height:380px}
+.vv-vitrine-hero-foto img{object-fit:cover}
+.vv-vitrine-sobre{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.vv-vitrine-texto p{font-size:18px;line-height:1.65;margin:0 0 14px;color:var(--vv-texto)}
+.vv-vitrine-texto p:first-child{font-family:var(--vv-titulo);font-style:italic;font-size:26px;line-height:1.3;color:var(--vv-ouro)}
+.vv-vitrine-pontos{display:grid;gap:12px}
+.vv-ponto{padding:18px 22px;border-radius:14px;display:flex;flex-direction:column;gap:4px}
+.vv-ponto strong{color:var(--vv-texto);font-weight:600}
+.vv-ponto span{color:var(--vv-texto-2);font-size:14px}
+.vv-galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.vv-galeria-foto{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--vv-superficie)}
+.vv-galeria-foto img{object-fit:cover}
+.vv-galeria-video{grid-row:span 2;border-radius:14px;overflow:hidden;background:#000}
+.vv-galeria-video video{width:100%;height:100%;object-fit:cover;display:block}
+.vv-galeria-vazia{padding:26px 28px;border-radius:18px}
+.vv-galeria-vazia p{margin:8px 0 0}
+.vv-participar{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start;scroll-margin-top:24px}
+.vv-participar-txt h3{font-family:var(--vv-titulo);font-style:italic;font-weight:600;font-size:34px!important;line-height:1.15;margin:8px 0 10px}
+.vv-participar-txt p{line-height:1.6}
+.vv-participar-nota{font-size:13px;color:var(--vv-texto-3)!important}
+.vv-participar-form{border-radius:18px;overflow:hidden;background:#fff}
+.vv-participar-form iframe{display:block;width:100%;height:820px;border:0}
+@media(max-width:1050px){
+  .vv-eventos-grid{grid-template-columns:1fr 1fr}
+  .vv-vitrine-hero,.vv-vitrine-sobre,.vv-participar{grid-template-columns:1fr}
+  .vv-vitrine-hero-foto{min-height:300px;order:-1}
+  .vv-galeria{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:720px){
+  .vv-eventos-grid{grid-template-columns:1fr}
+  .vv-vitrine-hero-txt{padding:26px 22px}
+  .vv-vitrine-hero h2{font-size:30px}
+  .vv-vitrine-logo{width:190px!important}
+  .vv-vitrine-texto p{font-size:16px}
+  .vv-vitrine-texto p:first-child{font-size:22px}
+  .vv-galeria{grid-template-columns:1fr 1fr;gap:8px}
+  .vv-galeria-video{grid-column:span 2;grid-row:auto;aspect-ratio:9/16}
+  .vv-participar-txt h3{font-size:28px!important}
+  .vv-participar-form iframe{height:860px}
+}
+@media(prefers-reduced-motion:reduce){.vv-evento-card,.vv-evento-card:hover{transition:none;transform:none}}
+.vv-vitrine-hero:has(.vv-vitrine-hero-retrato){grid-template-columns:1.2fr .8fr}
+.vv-vitrine-hero-retrato{position:relative;min-height:420px;background:radial-gradient(ellipse 60% 55% at 55% 45%,rgba(249,240,187,.16),transparent 70%)}
+.vv-vitrine-hero-retrato img{object-fit:contain;object-position:center bottom}
+@media(max-width:1050px){.vv-vitrine-hero:has(.vv-vitrine-hero-retrato){grid-template-columns:1fr}.vv-vitrine-hero-retrato{min-height:320px;order:-1}}
