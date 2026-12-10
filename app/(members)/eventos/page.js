@@ -14,10 +14,8 @@ export default function Eventos() {
 
     <div className="vv-eventos-grid">
       {eventos.map(e => <Link prefetch={false} key={e.slug} href={`/eventos/${e.slug}`} className="card vv-evento-card">
-        <div className={`vv-evento-card-capa${e.capa ? '' : ' so-logo'}`}>
-          {e.capa
-            ? <Image src={e.capa} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" />
-            : <Image src={e.logo} alt="" width={420} height={240} className="vv-evento-card-logo" />}
+        <div className="vv-evento-card-capa so-logo">
+          <Image src={e.logo} alt="" width={420} height={240} className="vv-evento-card-logo" />
         </div>
         <div className="vv-evento-card-info">
           <span className="eyebrow">{e.formato}</span>
