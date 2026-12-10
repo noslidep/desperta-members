@@ -21,7 +21,7 @@ export default async function Program({ params }) {
     <section className="course-hero">
       <div>
         <span className="eyebrow">{type.label}</span>
-        <h2>{program.title}</h2>
+        <h1>{program.title}</h1>
         <p style={{ color: '#d5deeb', lineHeight: 1.6 }}>{program.subtitle || program.description}</p>
         <div style={{ maxWidth: 520, marginTop: 18 }}>
           <ProgressBar value={program.progress} />

@@ -18,7 +18,7 @@ export default function Topbar({ title }) {
   return <header className="topbar">
     <div className="topbar-marca">
       <Link prefetch={false} href="/dashboard" aria-label="Ir para o início"><Image src="/icone-vanessa.png" width={240} height={123} alt="Vanessa Vieira" /></Link>
-      <h1>{nome}</h1>
+      <p className="topbar-titulo">{nome}</p>
     </div>
   </header>
 }

@@ -69,7 +69,7 @@ export default async function Dashboard() {
     <header className="vv-topo">
       <div>
         <span className="eyebrow">{dataPorExtenso(agora)}</span>
-        <h2>{saudacao(agora)}, <em className="texto-ouro">{firstName}.</em></h2>
+        <h1>{saudacao(agora)}, <em className="texto-ouro">{firstName}.</em></h1>
       </div>
       {active && <span className="vv-topo-meta">{active.title} • {active.progress || 0}% concluído</span>}
     </header>

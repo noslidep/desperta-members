@@ -27,7 +27,7 @@ export default async function Evento({ params }) {
       <div className="vv-vitrine-hero-txt">
         <Image src={e.logo} alt={e.nome} width={520} height={300} className="vv-vitrine-logo" priority />
         <span className="eyebrow">{e.formato}</span>
-        <h2>{e.chamada}</h2>
+        <h1>{e.chamada}</h1>
         <div className={`vv-evento-data grande${e.proxima ? '' : ' em-breve'}`}>
           {e.proxima
             ? <><b>Próxima edição</b>{e.proxima.texto} · {e.proxima.local}</>

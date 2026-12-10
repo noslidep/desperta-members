@@ -10,8 +10,8 @@ export default async function Programs() {
     <div className="page">
       <div className="section-head">
         <div>
-          <span className="eyebrow">Sua área</span>
-          <h3 style={{ fontSize: 30 }}>Meus programas</h3>
+          
+          <h1 className="vv-titulo-pagina">Meus programas</h1>
           <p>Tudo o que já é seu. Sem pressa, mas sem parar: constância vale mais que velocidade.</p>
         </div>
       </div>

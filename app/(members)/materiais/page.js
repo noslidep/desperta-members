@@ -7,8 +7,8 @@ export default async function Materials() {
   return <div className="page">
     <div className="section-head">
       <div>
-        <span className="eyebrow">Biblioteca</span>
-        <h3 style={{ fontSize: 30 }}>Materiais</h3>
+        
+        <h1 className="vv-titulo-pagina">Materiais</h1>
         <p>Workbooks e ferramentas para sair da teoria e colocar em prática.</p>
       </div>
     </div>
