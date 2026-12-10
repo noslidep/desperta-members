@@ -1,3 +1,18 @@
+import { Inter, Playfair_Display } from 'next/font/google'
 import './globals.css'
-export const metadata = { title: 'Desperta Empreendedora', description: 'Área de membros Desperta Empreendedora' }
-export default function RootLayout({children}){return <html lang="pt-BR"><body>{children}</body></html>}
+import './tema-vanessa.css'
+
+// Texto corrido. (Articulat CF, do brand book, só com kit web do Adobe Fonts.)
+const inter = Inter({ subsets: ['latin'], variable: '--font-texto', display: 'swap' })
+// Reserva da Passenger Display: usada enquanto a Passenger não tiver licença web.
+const playfair = Playfair_Display({ subsets: ['latin'], style: ['italic', 'normal'], weight: ['400', '600'], variable: '--font-titulo-reserva', display: 'swap' })
+
+export const metadata = {
+  title: 'Área de Membros Vanessa Vieira',
+  description: 'Área de Membros Vanessa Vieira: programas, encontros e materiais da sua jornada.',
+  icons: { icon: '/icone-vanessa.png' }
+}
+
+export default function RootLayout({ children }) {
+  return <html lang="pt-BR" className={`${inter.variable} ${playfair.variable}`}><body>{children}</body></html>
+}

@@ -27,7 +27,7 @@ export default function Sidebar({ profile }) {
   return <>
     <aside className="sidebar sidebar-premium">
       <Link prefetch={false} className="brand" href="/dashboard" aria-label="Ir para o início">
-        <Image src="/logo-desperta.png" width={430} height={120} alt="Desperta Empreendedora" priority />
+        <Image src="/logo-vanessa.png" width={640} height={333} alt="Vanessa Vieira" priority />
       </Link>
 
       <div className="member-mini member-mini-premium">

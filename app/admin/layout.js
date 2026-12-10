@@ -10,7 +10,7 @@ export default async function AdminLayout({ children }) {
   if (!isDemo() && p?.role !== 'admin') redirect('/dashboard')
   return <div className="admin-shell">
     <header className="admin-top">
-      <Image src="/logo-desperta.png" width={300} height={80} alt="Desperta" />
+      <Image src="/logo-vanessa.png" width={640} height={333} alt="Vanessa Vieira" />
       <nav style={{ display: 'flex', gap: 12 }}>
         <Link prefetch={false} href="/admin">Visão geral</Link>
         <Link prefetch={false} href="/admin/programas">Conteúdos & Acessos</Link>

@@ -7,7 +7,7 @@ export default async function Admin(){
     <div className="section-head">
       <div>
         <span className="eyebrow">Administração</span>
-        <h3 style={{fontSize:30}}>Painel Desperta</h3>
+        <h3 style={{fontSize:30}}>Painel da Área de Membros</h3>
         <p>Controle da plataforma independente, dos conteúdos e dos acessos das alunas.</p>
       </div>
     </div>
