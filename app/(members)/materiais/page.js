@@ -1,3 +1,4 @@
+import AppIcon from '../../../components/AppIcon'
 import { getMaterials } from '../../../lib/data'
 
 export default async function Materials() {
@@ -24,7 +25,7 @@ export default async function Materials() {
             href={`/api/materials/${m.id}/download`}
             target="_blank"
             rel="noopener noreferrer"
-          >Baixar material ↓</a>
+          >Baixar material<AppIcon name="download" size={17} /></a>
         </div>
       </article>)}
     </div>

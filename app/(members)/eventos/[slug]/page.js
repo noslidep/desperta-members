@@ -1,3 +1,4 @@
+import AppIcon from '../../../../components/AppIcon'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -20,7 +21,7 @@ export default async function Evento({ params }) {
   const form = linkFormulario(e, profile)
 
   return <div className="page vv-vitrine">
-    <Link prefetch={false} href="/eventos" className="vv-voltar">‹ Todos os eventos</Link>
+    <Link prefetch={false} href="/eventos" className="vv-voltar"><AppIcon name="chevronLeft" size={16} />Todos os eventos</Link>
 
     <section className="vv-vitrine-hero">
       <div className="vv-vitrine-hero-txt">
