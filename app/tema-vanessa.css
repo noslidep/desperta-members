@@ -18,7 +18,7 @@
   --vv-ouro-grad:linear-gradient(100deg,#BF7429 0%,#E5AB4A 22%,#F9F0BB 48%,#E4B863 70%,#BF7429 100%);
   --vv-linha:rgba(228,184,99,.18); --vv-linha-fria:rgba(228,235,246,.08);
   --vv-superficie:rgba(228,235,246,.035); --vv-superficie-2:rgba(228,235,246,.06);
-  --vv-texto:#fff; --vv-texto-2:#A9B6C8; --vv-texto-3:#6f7f95;
+  --vv-texto:#fff; --vv-texto-2:#A9B6C8; --vv-texto-3:#8494AB;
   --vv-titulo:"VV Titulo",var(--font-titulo-reserva),"Playfair Display",Georgia,serif;
   --vv-sans:"Articulat CF",var(--font-texto),Inter,system-ui,sans-serif;
 }
@@ -60,7 +60,7 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
 .app-shell .sidebar-bottom{border-top-color:var(--vv-linha-fria)}
 
 .app-shell .topbar{background:rgba(0,17,33,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--vv-linha-fria)}
-.app-shell .topbar h1{color:var(--vv-texto);font-family:var(--vv-titulo);font-style:italic;font-weight:400;font-size:20px}
+.app-shell .topbar h1,.app-shell .topbar-titulo{margin:0;color:var(--vv-texto);font-family:var(--vv-titulo);font-style:italic;font-weight:400;font-size:20px}
 .app-shell .badge{background:transparent;border:1px solid var(--vv-linha);color:var(--vv-ouro);font-weight:600;letter-spacing:.06em}
 .app-shell .badge.is-done{border-color:rgba(99,213,164,.35);color:#7fdcb2}
 
@@ -115,7 +115,7 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
 
 /* ---------- Programa, aula e módulos ---------- */
 .app-shell .course-hero{background:radial-gradient(ellipse at 100% 0%,rgba(229,171,74,.12),transparent 55%),linear-gradient(135deg,var(--vv-marinho-2),var(--vv-marinho) 75%);border:1px solid var(--vv-linha)}
-.app-shell .course-hero h2{font-family:var(--vv-titulo);font-style:italic;font-weight:600;font-size:40px}
+.app-shell .course-hero :is(h1,h2){font-family:var(--vv-titulo);font-style:italic;font-weight:600;font-size:40px}
 .app-shell .course-logo{background:var(--vv-superficie);border-color:var(--vv-linha-fria)}
 .app-shell .module-head{background:var(--vv-superficie-2);border-bottom-color:var(--vv-linha-fria)}
 .app-shell .module-head h4{color:var(--vv-texto)}
@@ -131,7 +131,7 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
 /* ---------- Início (dashboard) ---------- */
 .dashboard-vv{max-width:1280px;padding-top:36px}
 .vv-topo{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:30px}
-.vv-topo h2{font-family:var(--vv-titulo);font-style:italic;font-weight:400;font-size:46px;line-height:1.05;margin:10px 0 0;color:var(--vv-texto)}
+.vv-topo :is(h1,h2){font-family:var(--vv-titulo);font-style:italic;font-weight:400;font-size:46px;line-height:1.05;margin:10px 0 0;color:var(--vv-texto)}
 .vv-topo h2 em{font-weight:600}
 .vv-topo-meta{color:var(--vv-texto-2);font-size:13px;padding-bottom:6px}
 .vv-continuar{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border-radius:22px;overflow:hidden;border:1px solid var(--vv-linha);background:linear-gradient(135deg,var(--vv-marinho-2),var(--vv-marinho) 70%);box-shadow:0 40px 80px rgba(0,0,0,.35)}
@@ -201,7 +201,7 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
 }
 @media(max-width:720px){
   .vv-topo{flex-direction:column;align-items:flex-start}
-  .vv-topo h2{font-size:36px}
+  .vv-topo :is(h1,h2){font-size:36px}
   .vv-continuar-info{padding:24px 22px}
   .vv-continuar-info h3{font-size:28px}
   .vv-linha2{grid-template-columns:1fr}
@@ -250,7 +250,7 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
 .vv-vitrine-hero:not(:has(.vv-vitrine-hero-foto)){grid-template-columns:1fr}
 .vv-vitrine-hero-txt{padding:40px 44px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
 .vv-vitrine-logo{width:240px!important;height:auto!important;object-fit:contain;margin-bottom:6px}
-.vv-vitrine-hero h2{font-family:var(--vv-titulo);font-style:italic;font-weight:600;font-size:40px;line-height:1.12;margin:0;color:var(--vv-texto);max-width:620px}
+.vv-vitrine-hero :is(h1,h2){font-family:var(--vv-titulo);font-style:italic;font-weight:600;font-size:40px;line-height:1.12;margin:0;color:var(--vv-texto);max-width:620px}
 .vv-vitrine-hero .btn{min-height:50px;padding:14px 26px;margin-top:6px}
 .vv-vitrine-hero-foto{position:relative;min-height:380px}
 .vv-vitrine-hero-foto img{object-fit:cover}
@@ -283,7 +283,7 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
 @media(max-width:720px){
   .vv-eventos-grid{grid-template-columns:1fr}
   .vv-vitrine-hero-txt{padding:26px 22px}
-  .vv-vitrine-hero h2{font-size:30px}
+  .vv-vitrine-hero :is(h1,h2){font-size:30px}
   .vv-vitrine-logo{width:190px!important}
   .vv-vitrine-texto p{font-size:16px}
   .vv-vitrine-texto p:first-child{font-size:22px}
@@ -425,3 +425,23 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
 .app-shell .lesson-status svg{display:block}
 .app-shell .play{display:grid;place-items:center}
 .app-shell .play svg{margin-left:4px}
+
+/* ---------- V1.25 — Tipografia ---------- */
+/* Escala: título da página (h1, serifada itálica) > seção (h3 do section-head) > cartão (sans).
+   Mínimo de 12 px em tudo que a aluna lê; letreiros em caixa alta só onde trazem informação. */
+.app-shell .vv-titulo-pagina{font-family:var(--vv-titulo);font-style:italic;font-weight:400;font-size:clamp(32px,3.6vw,42px);line-height:1.08;letter-spacing:-.005em;margin:0 0 6px;color:var(--vv-texto);text-wrap:balance}
+.app-shell .section-head p{max-width:62ch}
+:is(.app-shell,.login-page) :is(h1,h2,h3,h4){text-wrap:balance}
+:is(.app-shell,.login-page) p{text-wrap:pretty}
+:is(.app-shell,.login-page) .eyebrow,.app-shell .section-kicker{font-size:12px;letter-spacing:.2em}
+:is(.app-shell,.login-page) .field label{font-size:12px;letter-spacing:.14em}
+:is(.app-shell,.login-page) .field small{font-size:12px}
+.vv-evento-dia small{font-size:12px;letter-spacing:.1em}
+.vv-evento-data.grande b{font-size:12px}
+@media(max-width:720px){
+  .app-shell .vv-titulo-pagina{font-size:30px}
+  .app-shell .mobile-nav a,.app-shell .mobile-nav-mais{font-size:12px;letter-spacing:0}
+  .app-shell .progress-meta{font-size:12px}
+}
+.app-shell .vv-titulo-aula{font-size:clamp(26px,2.6vw,32px)}
+@media(max-width:720px){.app-shell .vv-titulo-aula{font-size:26px}}

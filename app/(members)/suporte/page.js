@@ -29,7 +29,7 @@ export default async function Support() {
   const semNumero = !linkWhatsApp('')
 
   return <div className="page">
-    <div className="section-head"><div><span className="eyebrow">Estamos com você</span><h3 style={{ fontSize: 30 }}>Suporte</h3><p>Travou em alguma coisa? Fala com a gente. Ninguém aqui caminha sozinha.</p></div></div>
+    <div className="section-head"><div><h1 className="vv-titulo-pagina">Suporte</h1><p>Travou em alguma coisa? Fala com a gente. Ninguém aqui caminha sozinha.</p></div></div>
 
     <div className="grid grid-3 vv-suporte-canais">
       <div className="card card-pad"><span className="badge">Mais rápido</span><h3>WhatsApp da equipe</h3><p className="muted">Acesso, pagamento ou não achou um conteúdo? Fale direto com a gente.</p>

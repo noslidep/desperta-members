@@ -16,7 +16,7 @@ function linkGoogleAgenda(e) {
 export default async function Agenda() {
   const events = await getEvents()
   return <div className="page">
-    <div className="section-head"><div><span className="eyebrow">Encontros</span><h3 style={{ fontSize: 30 }}>Agenda</h3><p>Nossos encontros ao vivo. Aparecer já é uma decisão.</p></div></div>
+    <div className="section-head"><div><h1 className="vv-titulo-pagina">Agenda</h1><p>Nossos encontros ao vivo. Aparecer já é uma decisão.</p></div></div>
     <div className="grid grid-2">{events.map(e => <article className="card card-pad" key={e.id}>
       <span className="badge">{new Date(e.starts_at).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', timeZone: FUSO }).toUpperCase()}</span>
       <h3>{e.title}</h3>

@@ -8,8 +8,8 @@ export const metadata = { title: 'Eventos presenciais' }
 export default function Eventos() {
   return <div className="page vv-eventos">
     <div className="section-head"><div>
-      <span className="eyebrow">Presencial</span>
-      <h3 style={{ fontSize: 30 }}>Eventos</h3>
+      
+      <h1 className="vv-titulo-pagina">Eventos</h1>
       <p>Tem coisa que só acontece olho no olho. Conheça os encontros presenciais e garanta o seu lugar na próxima edição.</p>
     </div></div>
 
