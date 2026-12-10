@@ -3,6 +3,16 @@
 import { useState } from 'react'
 import { createClient } from '../lib/supabase/client'
 
+// Traduz os erros do Supabase/navegador para algo que a aluna entenda.
+function mensagemAmigavel(msg) {
+  const m = String(msg || '')
+  if (/failed to fetch|networkerror|load failed|network request failed/i.test(m)) return 'Não conseguimos falar com o servidor. Confira sua internet e tente de novo. Se usar bloqueador de anúncios ou VPN, desative para este site.'
+  if (/invalid login credentials/i.test(m)) return 'E-mail ou senha incorretos. Se é seu primeiro acesso, use "Primeiro acesso ou esqueci a senha".'
+  if (/email not confirmed/i.test(m)) return 'Seu e-mail ainda não foi confirmado. Use "Primeiro acesso ou esqueci a senha" para receber um novo link.'
+  if (/rate limit|too many/i.test(m)) return 'Muitas tentativas seguidas. Aguarde alguns minutos e tente de novo.'
+  return m || 'Não foi possível entrar agora.'
+}
+
 export default function LoginForm({ demo = false, initialError = '' }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(initialError || '')
@@ -25,7 +35,7 @@ export default function LoginForm({ demo = false, initialError = '' }) {
       const supabase = createClient()
       const { error: signInError } = await supabase.auth.signInWithPassword({ email, password })
       if (signInError) {
-        setError(signInError.message)
+        setError(mensagemAmigavel(signInError.message))
         return
       }
 
@@ -39,7 +49,7 @@ export default function LoginForm({ demo = false, initialError = '' }) {
       // Full navigation guarantees the next server request sees the auth cookies.
       window.location.replace('/dashboard')
     } catch (err) {
-      setError(err?.message || 'Não foi possível entrar agora.')
+      setError(mensagemAmigavel(err?.message))
     } finally {
       setLoading(false)
     }
