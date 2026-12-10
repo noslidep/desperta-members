@@ -1,3 +1,4 @@
+import AppIcon from '../../../components/AppIcon'
 import Link from 'next/link'
 import Image from 'next/image'
 import { eventos } from '../../../lib/eventos'
@@ -24,7 +25,7 @@ export default function Eventos() {
           <span className={`vv-evento-data${e.proxima ? '' : ' em-breve'}`}>
             {e.proxima ? `${e.proxima.texto} · ${e.proxima.local}` : 'Próxima edição em breve'}
           </span>
-          <span className="vv-evento-card-link">Conhecer o evento ›</span>
+          <span className="vv-evento-card-link">Conhecer o evento<AppIcon name="chevronRight" size={16} /></span>
         </div>
       </Link>)}
     </div>
