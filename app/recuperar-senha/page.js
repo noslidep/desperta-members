@@ -9,8 +9,8 @@ export default function RecuperarSenha() {
     <section className="login-panel">
       <Image className="login-logo" src="/logo-vanessa.png" width={640} height={333} alt="Vanessa Vieira" priority />
       <span className="eyebrow">Acesso</span>
-      <h2>Vamos recuperar <span className="texto-ouro">seu acesso.</span></h2>
-      <p>Informe o e-mail cadastrado. Você recebe um link seguro para criar ou redefinir sua senha. Vale também para quem recebeu o convite e ainda não criou a senha.</p>
+      <h2>Esqueceu a senha? Acontece, <span className="texto-ouro">mulher.</span></h2>
+      <p>Coloque o e-mail da sua compra. Você recebe um link para criar uma senha nova. Vale também para o primeiro acesso.</p>
       <ResetPasswordRequestForm />
       <div className="login-links"><Link href="/login">← Voltar para o login</Link></div>
     </section>

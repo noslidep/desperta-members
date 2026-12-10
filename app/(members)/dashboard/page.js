@@ -7,7 +7,22 @@ import { getCurrentProfile, getMyPrograms, getEvents, getMaterials, getAnnouncem
 import { getContentType } from '../../../lib/content-types'
 
 const FUSO = 'America/Sao_Paulo'
-const FRASE_PADRAO = 'Constância não é sobre fazer muito. É sobre não abandonar a rota.'
+// Frase da semana (do cérebro da Vanessa): usada quando não há aviso publicado. Troca toda semana.
+const FRASES_DA_SEMANA = [
+  'Venda não é dom. É comportamento e rota.',
+  'Você não precisa trabalhar mais. Você precisa de direção.',
+  'Trabalhar mais não resolve falta de estrutura.',
+  'Oferecer não é incomodar. É mostrar possibilidades.',
+  'Coragem não é não sentir vergonha. É não deixar que ela decida por você.',
+  'Não diminua o seu tamanho para caber em ambientes pequenos.',
+  'Toda vez que você se abandona, o negócio sente.',
+  'Você não precisa acelerar. Precisa sustentar.'
+]
+
+function fraseDaSemana(agora) {
+  const semana = Math.floor((agora.getTime() - Date.UTC(2026, 0, 5)) / (7 * 24 * 3600 * 1000))
+  return FRASES_DA_SEMANA[((semana % FRASES_DA_SEMANA.length) + FRASES_DA_SEMANA.length) % FRASES_DA_SEMANA.length]
+}
 
 function saudacao(agora) {
   const hora = Number(new Intl.DateTimeFormat('pt-BR', { hour: 'numeric', hour12: false, timeZone: FUSO }).format(agora))
@@ -61,25 +76,25 @@ export default async function Dashboard() {
         <Image src={active.cover_url || '/formula-gestao-vendas.png'} width={1600} height={900} alt={active.title} unoptimized />
       </Link>
       <div className="vv-continuar-info">
-        <span className="eyebrow">Continue de onde parou</span>
+        <span className="eyebrow">Seu próximo passo</span>
         <h3>{active.title}</h3>
         {active.subtitle && <p className="vv-continuar-sub">{active.subtitle}</p>}
         <div className="vv-prog"><span>Seu progresso</span><b>{aulasTexto(active)}</b></div>
         <ProgressBar value={active.progress} />
         <div className="actions"><Link prefetch={false} className="btn btn-primary btn-dynamic" href={`/programas/${active.slug}`}>{activeType.continueLabel}<span className="btn-arrow"><AppIcon name="arrow" size={17} /></span></Link></div>
       </div>
-    </section> : <section className="card vv-vazio">Nenhum acesso liberado no momento. Se você acabou de comprar, fale com o suporte.</section>}
+    </section> : <section className="card vv-vazio">Seu acesso ainda não apareceu por aqui. Se você acabou de se inscrever, fale com o suporte que a gente resolve.</section>}
 
     <section className="vv-linha2">
       <div className="card vv-frase">
         <span className="eyebrow">{mensagem ? 'Mensagem da Vanessa' : 'Para levar nesta semana'}</span>
-        <blockquote>{mensagem?.title || FRASE_PADRAO}</blockquote>
+        <blockquote>{mensagem?.title || fraseDaSemana(agora)}</blockquote>
         {mensagem?.body && <p>{mensagem.body}</p>}
         <Image className="vv-assinatura" src="/assinatura-vanessa.png" width={360} height={385} alt="Assinatura de Vanessa Vieira" />
       </div>
       <div className="card vv-agenda">
         <span className="eyebrow">Próximos encontros</span>
-        <h3>Sua agenda</h3>
+        <h3>Olho no olho</h3>
         {events.slice(0, 3).map(e => {
           const d = diaMes(e.starts_at)
           return <div className="vv-evento" key={e.id}>
@@ -87,27 +102,27 @@ export default async function Dashboard() {
             <div className="vv-evento-txt"><strong>{e.title}</strong><span>{d.quando}{e.location_label ? ` • ${e.location_label}` : ''}</span></div>
           </div>
         })}
-        {!events.length && <p className="vv-agenda-vazia">Nenhum encontro agendado por enquanto.</p>}
+        {!events.length && <p className="vv-agenda-vazia">Nenhum encontro marcado por enquanto. Assim que tiver, aparece aqui.</p>}
         <Link prefetch={false} className="section-link" href="/agenda">Ver agenda completa <AppIcon name="arrow" size={16} /></Link>
       </div>
     </section>
 
     <section className="section">
       <div className="section-head">
-        <div><span className="section-kicker">Sua estante</span><h3>Meus programas</h3></div>
+        <div><span className="section-kicker">Sua rota</span><h3>Meus programas</h3></div>
         <Link prefetch={false} href="/programas" className="section-link">Ver todos <AppIcon name="arrow" size={16} /></Link>
       </div>
-      {mine.length ? <div className="grid grid-3">{mine.slice(0, 3).map(item => <ProgramCard key={item.id} program={item} />)}</div> : <div className="card empty">Nenhum acesso liberado no momento.</div>}
+      {mine.length ? <div className="grid grid-3">{mine.slice(0, 3).map(item => <ProgramCard key={item.id} program={item} />)}</div> : <div className="card empty">Seu acesso ainda não apareceu por aqui. Se você acabou de se inscrever, fale com o suporte.</div>}
     </section>
 
     {locked.length > 0 && <section className="section">
-      <div className="section-head"><div><span className="section-kicker">Descubra</span><h3>Outros conteúdos da Vanessa</h3><p>O cadeado indica o que ainda não foi liberado para você.</p></div></div>
+      <div className="section-head"><div><span className="section-kicker">Descubra</span><h3>Próximos passos da sua jornada</h3><p>Quando sentir que é hora de ir além, eles estão aqui.</p></div></div>
       <div className="grid grid-3">{locked.slice(0, 3).map(item => <ProgramCard key={item.id} program={item} />)}</div>
     </section>}
 
     {materials.length > 0 && <section className="section">
       <div className="section-head">
-        <div><span className="section-kicker">Biblioteca</span><h3>Materiais recentes</h3></div>
+        <div><span className="section-kicker">Biblioteca</span><h3>Para colocar em prática</h3></div>
         <Link prefetch={false} href="/materiais" className="section-link">Abrir biblioteca <AppIcon name="arrow" size={16} /></Link>
       </div>
       <div className="card list resource-card">

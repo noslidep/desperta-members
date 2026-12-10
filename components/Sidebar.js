@@ -7,7 +7,7 @@ import AppIcon from './AppIcon'
 
 const items = [
   ['/dashboard', 'home', 'Início'],
-  ['/programas', 'play', 'Meus Acessos'],
+  ['/programas', 'play', 'Meus programas'],
   ['/agenda', 'calendar', 'Agenda'],
   ['/materiais', 'materials', 'Materiais'],
   ['/certificados', 'award', 'Certificados'],

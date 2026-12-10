@@ -11,7 +11,7 @@ export default function DefinirSenha() {
       <Image className="login-logo" src="/logo-vanessa.png" width={640} height={333} alt="Vanessa Vieira" priority />
       <span className="eyebrow">Ativação de acesso</span>
       <h2>Seu acesso <span className="texto-ouro">começa aqui.</span></h2>
-      <p>Crie sua senha pessoal. Ela será usada nos próximos acessos à Área de Membros Vanessa Vieira.</p>
+      <p>Crie sua senha. É com ela que você volta aqui sempre que quiser seguir a sua rota.</p>
       <SetPasswordForm />
     </section>
   </main>

@@ -34,7 +34,7 @@ export default async function Program({ params }) {
       <div className="course-logo"><Image src={program.logo_url || program.cover_url || '/formula-gestao-vendas.png'} width={420} height={300} alt={`Logo ${program.title}`} unoptimized /></div>
     </section>
     <section className="section">
-      <div className="section-head"><div><h3>Conteúdo</h3><p>Avance no seu ritmo. Seu progresso fica salvo automaticamente.</p></div></div>
+      <div className="section-head"><div><h3>Conteúdo</h3><p>No seu ritmo, mas sem parar. Seu progresso fica salvo.</p></div></div>
       <div className="grid">{modules.map((m, i) => <article className="card module" key={m.id}>
         <div className="module-head"><div><span className="eyebrow">Módulo {i + 1}</span><h4>{m.title.replace(/^Módulo \d+ — /, '')}</h4></div><span className="badge">{m.is_upcoming ? 'Em breve' : `${(m.lessons || []).filter(l => l.is_completed).length}/${(m.lessons || []).filter(l => l.status === 'published').length} concluídas`}</span></div>
         {(m.lessons || []).map((l, j) => <div className={`lesson ${l.is_completed ? 'done' : ''} ${l.is_current ? 'current' : ''}`} key={l.id} style={l.is_upcoming ? {opacity:.68} : undefined}>
