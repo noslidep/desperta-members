@@ -1,8 +1,8 @@
 import ProgramCard from '../../../components/ProgramCard'
-import { getMyPrograms } from '../../../lib/data'
+import { getMyPrograms, getCurrentProfile } from '../../../lib/data'
 
 export default async function Programs() {
-  const contents = await getMyPrograms()
+  const [contents, profile] = await Promise.all([getMyPrograms(), getCurrentProfile()])
   const mine = contents.filter(item => item.enrolled)
   const locked = contents.filter(item => !item.enrolled)
 
@@ -35,10 +35,10 @@ export default async function Programs() {
           <div className="section-head">
             <div>
               <h3>Próximos passos da sua jornada</h3>
-              <p>Quando sentir que é hora de ir além, eles estão aqui. O cadeado mostra o que ainda não faz parte do seu acesso.</p>
+              <p>Quando sentir que é hora de ir além, eles estão aqui. Toque em “Quero saber mais” e a equipe fala com você.</p>
             </div>
           </div>
-          <div className="grid grid-3">{locked.map(item => <ProgramCard key={item.id} program={item} />)}</div>
+          <div className="grid grid-3">{locked.map(item => <ProgramCard key={item.id} program={item} profile={profile} />)}</div>
         </section>
       )}
     </div>

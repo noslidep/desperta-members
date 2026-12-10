@@ -129,7 +129,7 @@ export default async function Dashboard() {
 
     {locked.length > 0 && <section className="section">
       <div className="section-head"><div><span className="section-kicker">Descubra</span><h3>Próximos passos da sua jornada</h3><p>Quando sentir que é hora de ir além, eles estão aqui.</p></div></div>
-      <div className="grid grid-3">{locked.slice(0, 3).map(item => <ProgramCard key={item.id} program={item} />)}</div>
+      <div className="grid grid-3">{locked.slice(0, 3).map(item => <ProgramCard key={item.id} program={item} profile={profile} />)}</div>
     </section>}
 
     {materials.length > 0 && <section className="section">

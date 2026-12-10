@@ -495,3 +495,13 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
   .vv-conquista-selo i{display:none}
   .vv-conquista-barra span{width:var(--para)}
 }
+
+/* ---------- V1.27 — Bloqueados viram convite ---------- */
+.vv-convite-selo{position:absolute;right:14px;top:14px;padding:5px 11px;border-radius:99px;background:rgba(0,17,33,.82);border:1px solid var(--vv-linha);color:var(--vv-ouro);font-size:12px;font-weight:600;letter-spacing:.06em}
+.vv-convite-card.is-perdido .program-cover{filter:grayscale(.6) brightness(.7)}
+.vv-convite{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(0,8,18,.72);backdrop-filter:blur(6px);animation:vvFundo .25s ease-out both}
+.vv-convite-janela{width:min(520px,100%);height:min(760px,92vh);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#001121;border:1px solid var(--vv-linha);animation:vvCartao .4s cubic-bezier(.2,.8,.2,1) both}
+.vv-convite-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 20px;border-bottom:1px solid var(--vv-linha-fria);color:var(--vv-texto);font-weight:600}
+.vv-convite-fechar{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--vv-linha-fria);background:transparent;color:var(--vv-texto);cursor:pointer}
+.vv-convite-janela iframe{flex:1;width:100%;border:0;background:#001121}
+@media(prefers-reduced-motion:reduce){.vv-convite,.vv-convite-janela{animation:none!important}}
