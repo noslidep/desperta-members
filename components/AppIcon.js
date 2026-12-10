@@ -35,6 +35,11 @@ export default function AppIcon({ name, size = 22, strokeWidth = 1.9, className 
     chat: <><path d="M20 11.5a8 8 0 0 1-11.6 7.2L4 20l1.3-4.2A8 8 0 1 1 20 11.5Z"/><path d="M9 10.5h6M9 13.5h4"/></>,
     calendarPlus: <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M12 13v5M9.5 15.5h5"/></>,
     help: <><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8 1c0 1.7-2.4 2.2-2.4 3.7"/><path d="M12 17.3h.01"/></>,
+    headphones: <><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.8"/></>,
+    playFill: <><path d="M8 5.5v13l10.5-6.5Z" fill="currentColor"/></>,
+    pause: <><path d="M8 5.5v13M16 5.5v13" strokeWidth="3"/></>,
+    back15: <><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 3.5v3.8h3.8"/><text x="12" y="15.2" fontSize="7" textAnchor="middle" fill="currentColor" stroke="none" fontWeight="700">15</text></>,
+    fwd15: <><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5v3.8h-3.8"/><text x="12" y="15.2" fontSize="7" textAnchor="middle" fill="currentColor" stroke="none" fontWeight="700">15</text></>,
     video: <><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></>
   }
 

@@ -12,7 +12,17 @@ function safeName(name){
   .slice(0,120)||'arquivo'
 }
 
-export default function AdminFileUpload({bucket,targetInputId,accept,label='Selecionar arquivo',pathPrefix='uploads',maxMb=20}){
+// V1.22: durationInputId (opcional) recebe a duração em segundos de áudios/vídeos.
+function readDuration(file){
+ return new Promise(resolve=>{
+  if(!/^(audio|video)\//.test(file.type||''))return resolve(null)
+  const url=URL.createObjectURL(file);const el=document.createElement('audio')
+  el.preload='metadata';el.onloadedmetadata=()=>{URL.revokeObjectURL(url);resolve(Number.isFinite(el.duration)?Math.round(el.duration):null)}
+  el.onerror=()=>{URL.revokeObjectURL(url);resolve(null)};el.src=url
+ })
+}
+
+export default function AdminFileUpload({bucket,targetInputId,accept,label='Selecionar arquivo',pathPrefix='uploads',maxMb=20,durationInputId}){
  const [state,setState]=useState({busy:false,message:'',error:''})
  async function onChange(event){
   const file=event.target.files?.[0]
@@ -34,6 +44,7 @@ export default function AdminFileUpload({bucket,targetInputId,accept,label='Sele
    input.value=value
    input.dispatchEvent(new Event('input',{bubbles:true}))
    input.dispatchEvent(new Event('change',{bubbles:true}))
+   if(durationInputId){const secs=await readDuration(file);const d=document.getElementById(durationInputId);if(d&&secs){d.value=String(secs)}}
    setState({busy:false,message:`Arquivo enviado: ${file.name}. Clique em salvar para gravar o vínculo.`,error:''})
   }catch(error){
    setState({busy:false,message:'',error:error?.message||'Falha no upload.'})

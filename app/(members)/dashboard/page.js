@@ -3,7 +3,8 @@ import Link from 'next/link'
 import ProgramCard from '../../../components/ProgramCard'
 import ProgressBar from '../../../components/ProgressBar'
 import AppIcon from '../../../components/AppIcon'
-import { getCurrentProfile, getMyPrograms, getEvents, getMaterials, getAnnouncements } from '../../../lib/data'
+import AudioPlayer from '../../../components/AudioPlayer'
+import { getCurrentProfile, getMyPrograms, getEvents, getMaterials, getAnnouncements, getAudios } from '../../../lib/data'
 import { getContentType } from '../../../lib/content-types'
 
 const FUSO = 'America/Sao_Paulo'
@@ -51,9 +52,11 @@ function aulasTexto(item) {
 }
 
 export default async function Dashboard() {
-  const [profile, contents, events, materials, ann] = await Promise.all([
-    getCurrentProfile(), getMyPrograms(), getEvents(), getMaterials(), getAnnouncements()
+  const [profile, contents, events, materials, ann, audios] = await Promise.all([
+    getCurrentProfile(), getMyPrograms(), getEvents(), getMaterials(), getAnnouncements(), getAudios(1)
   ])
+  const audio = audios[0]
+  const audioDeHoje = audio?.published_on === new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(new Date())
   const mine = contents.filter(item => item.enrolled)
   const locked = contents.filter(item => !item.enrolled)
   const active = mine.find(item => item.progress > 0 && item.progress < 100) || mine[0]
@@ -84,6 +87,15 @@ export default async function Dashboard() {
         <div className="actions"><Link prefetch={false} className="btn btn-primary btn-dynamic" href={`/programas/${active.slug}`}>{activeType.continueLabel}<span className="btn-arrow"><AppIcon name="arrow" size={17} /></span></Link></div>
       </div>
     </section> : <section className="card vv-vazio">Seu acesso ainda não apareceu por aqui. Se você acabou de se inscrever, fale com o suporte que a gente resolve.</section>}
+
+    {audio && <section className="card vv-audio-dia">
+      <div className="vv-audio-dia-txt">
+        <span className="vv-audio-quando"><AppIcon name="headphones" size={16} />{audioDeHoje ? 'Áudio de hoje' : 'Último áudio'}</span>
+        <h3>{audio.title}</h3>
+        <Link prefetch={false} href="/audios" className="section-link">Todos os áudios <AppIcon name="arrow" size={16} /></Link>
+      </div>
+      <AudioPlayer audio={audio} destaque />
+    </section>}
 
     <section className="vv-linha2">
       <div className="card vv-frase">
