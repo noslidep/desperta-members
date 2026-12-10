@@ -34,7 +34,7 @@ export default async function Programs() {
         <section className="section">
           <div className="section-head">
             <div>
-              <h3>Outros conteúdos Desperta</h3>
+              <h3>Outros conteúdos da Vanessa</h3>
               <p>Veja as capas de outros conteúdos disponíveis. O cadeado indica que o acesso ainda não está liberado.</p>
             </div>
           </div>

@@ -15,7 +15,7 @@ export default async function Materials() {
     <div className="grid grid-3">
       {items.map(m => <article className="card card-pad" key={m.id}>
         <span className="badge">{m.file_type || 'Arquivo'}</span>
-        <h3 style={{ color: '#071b3e' }}>{m.title}</h3>
+        <h3 >{m.title}</h3>
         <p className="muted">{m.description}</p>
         <small className="muted">{m.program_title}</small>
         <div className="actions">

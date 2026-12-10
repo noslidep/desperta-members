@@ -1,21 +1,18 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import ResetPasswordRequestForm from '../../components/ResetPasswordRequestForm'
+import LoginStage from '../../components/LoginStage'
 
-export default function RecuperarSenha(){
- return <main className="login-page">
-  <section className="login-art">
-   <Image className="logo-login" src="/logo-desperta.png" width={650} height={190} alt="Desperta Empreendedora"/>
-   <h1>Vamos recuperar seu acesso.</h1>
-   <p>Informe seu e-mail cadastrado. Você receberá um link seguro para criar ou redefinir sua senha.</p>
-   <Image className="login-person" src="/vanessa.png" width={800} height={1000} alt="Mentora" priority/>
-  </section>
-  <section className="login-panel">
-   <span className="eyebrow">Acesso</span>
-   <h2>Criar ou recuperar senha</h2>
-   <p>Use esta opção se você recebeu um convite e ainda não criou uma senha, ou se esqueceu a senha atual.</p>
-   <ResetPasswordRequestForm/>
-   <Link href="/login" style={{marginTop:20,fontSize:13,color:'#0f477d',fontWeight:750}}>← Voltar para o login</Link>
-  </section>
- </main>
+export default function RecuperarSenha() {
+  return <main className="login-page">
+    <LoginStage />
+    <section className="login-panel">
+      <Image className="login-logo" src="/logo-vanessa.png" width={640} height={333} alt="Vanessa Vieira" priority />
+      <span className="eyebrow">Acesso</span>
+      <h2>Vamos recuperar <span className="texto-ouro">seu acesso.</span></h2>
+      <p>Informe o e-mail cadastrado. Você recebe um link seguro para criar ou redefinir sua senha. Vale também para quem recebeu o convite e ainda não criou a senha.</p>
+      <ResetPasswordRequestForm />
+      <div className="login-links"><Link href="/login">← Voltar para o login</Link></div>
+    </section>
+  </main>
 }

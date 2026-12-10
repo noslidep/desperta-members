@@ -43,7 +43,7 @@ export default async function StudentAccessPage({params,searchParams}){
    </form>
    <div className="card form-card">
     <span className="eyebrow">Acesso à conta</span><h3 style={{color:'#071b3e'}}>Senha e segurança</h3>
-    <p className="muted">Envie um novo link quando a aluna ainda não criou a senha ou quando precisar recuperar o acesso. O link abre a tela da Desperta para ela definir a senha pessoal.</p>
+    <p className="muted">Envie um novo link quando a aluna ainda não criou a senha ou quando precisar recuperar o acesso. O link abre a tela da Área de Membros para ela definir a senha pessoal.</p>
     <form action={sendStudentPasswordLink}>
      <input type="hidden" name="student_id" value={student.id}/>
      <button className="btn btn-primary" type="submit">Enviar link para criar / redefinir senha</button>
