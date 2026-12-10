@@ -55,7 +55,7 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
 .app-shell .nav-premium a.active,.app-shell .nav-bottom-link.active{background:linear-gradient(90deg,rgba(228,184,99,.16),transparent);box-shadow:none;color:#fff}
 .app-shell .nav-premium a.active .label{font-weight:600}
 .app-shell .nav-premium a.active .ico,.app-shell .nav-bottom-link.active .ico{color:var(--vv-ouro)}
-.app-shell .nav-premium a.active::before,.app-shell .nav-bottom-link.active::before{background:var(--vv-ouro-grad);box-shadow:0 0 14px rgba(228,184,99,.35)}
+.app-shell .nav-premium a.active::before,.app-shell .nav-bottom-link.active::before{background:var(--vv-ouro-grad);box-shadow:none}
 .app-shell .nav-arrow{color:var(--vv-texto-3)}
 .app-shell .sidebar-bottom{border-top-color:var(--vv-linha-fria)}
 
@@ -297,3 +297,57 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
 .vv-vitrine-hero-retrato{position:relative;min-height:420px;background:radial-gradient(ellipse 60% 55% at 55% 45%,rgba(249,240,187,.16),transparent 70%)}
 .vv-vitrine-hero-retrato img{object-fit:contain;object-position:center bottom}
 @media(max-width:1050px){.vv-vitrine-hero:has(.vv-vitrine-hero-retrato){grid-template-columns:1fr}.vv-vitrine-hero-retrato{min-height:320px;order:-1}}
+
+/* ---------- V1.21 — Sem travas: menu "Mais", suporte, agenda, erros ---------- */
+/* Barra do celular: 4 abas + "Mais" (o resto abre numa gaveta) */
+.mobile-nav-mais{background:none;border:0;padding:4px 2px;border-radius:10px;color:#cbd5e2;font:inherit;text-align:center;cursor:pointer}
+@media(max-width:720px){
+  .app-shell .mobile-nav a,.app-shell .mobile-nav-mais{font-size:11px;letter-spacing:.01em;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--vv-texto-2)}
+  .app-shell .mobile-nav-mais span{display:block;margin-bottom:2px}
+  .app-shell .mobile-nav-mais.active{color:#fff;background:rgba(228,184,99,.1)}
+  .app-shell .mobile-nav-mais.active span{color:var(--vv-ouro)}
+}
+.vv-mais-fundo{position:fixed;inset:0;z-index:30;background:rgba(0,6,14,.62);opacity:0;pointer-events:none;transition:opacity .28s ease}
+.vv-mais-fundo.aberta{opacity:1;pointer-events:auto}
+.vv-mais{position:fixed;left:0;right:0;bottom:0;z-index:31;background:linear-gradient(180deg,#06203a,#021426);border-top:1px solid var(--vv-linha);border-radius:22px 22px 0 0;padding:14px 14px max(18px,env(safe-area-inset-bottom));box-shadow:0 -18px 48px rgba(0,0,0,.45);transform:translateY(104%);transition:transform .36s cubic-bezier(.16,1,.3,1);color:var(--vv-texto)}
+.vv-mais.aberta{transform:none}
+.vv-mais-topo{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 12px;border-bottom:1px solid var(--vv-linha-fria);margin-bottom:6px}
+.vv-mais-quem{display:flex;align-items:center;gap:12px}.vv-mais-quem .avatar{width:36px;height:36px;background:var(--vv-ouro-grad);color:var(--vv-marinho)}
+.vv-mais-fechar{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--vv-linha-fria);background:var(--vv-superficie);color:var(--vv-texto-2)}
+.vv-mais-item{display:flex;align-items:center;gap:14px;min-height:56px;padding:0 8px;border-radius:12px;font-size:16px;color:var(--vv-texto)}
+.vv-mais-item:active,.vv-mais-item.active{background:rgba(228,184,99,.1)}
+.vv-mais-ico{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:rgba(228,184,99,.08);border:1px solid var(--vv-linha);color:var(--vv-ouro)}
+.vv-mais-seta{margin-left:auto;color:var(--vv-texto-3)}
+.vv-mais-sair{margin-top:6px;border-top:1px solid var(--vv-linha-fria);border-radius:0 0 12px 12px;color:var(--vv-texto-2)}
+.vv-mais-sair .vv-mais-ico{background:transparent;border-color:var(--vv-linha-fria);color:var(--vv-texto-2)}
+@media(min-width:721px){.vv-mais,.vv-mais-fundo{display:none}}
+@media(prefers-reduced-motion:reduce){.vv-mais,.vv-mais-fundo{transition:none}}
+.topbar-marca a{display:flex}
+.app-shell .nav-arrow{display:flex;align-items:center}
+
+/* Suporte */
+.vv-suporte-canais .card{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.vv-suporte-canais .card .btn{margin-top:auto}
+.vv-suporte-canais .card p{margin:4px 0 18px}
+.app-shell .btn.is-disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.vv-suporte-aviso{margin:14px 0 0;color:var(--vv-texto-2);font-size:14px}
+.vv-faq-titulo{font-family:var(--vv-titulo);font-style:italic;font-weight:400;font-size:26px;margin:0 0 14px;color:var(--vv-texto)}
+.vv-faq{border:1px solid var(--vv-linha-fria);border-radius:18px;overflow:hidden;background:var(--vv-superficie)}
+.vv-faq details+details{border-top:1px solid var(--vv-linha-fria)}
+.vv-faq summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:60px;padding:14px 20px;cursor:pointer;font-weight:600;font-size:16px;color:var(--vv-texto)}
+.vv-faq summary::-webkit-details-marker{display:none}
+.vv-faq summary:hover{background:var(--vv-superficie)}
+.vv-faq-seta{margin-left:auto;flex:none;color:var(--vv-ouro);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.vv-faq details[open] .vv-faq-seta{transform:rotate(90deg)}
+.vv-faq-resposta{padding:0 20px 18px;color:var(--vv-texto-2);line-height:1.65;font-size:15px;max-width:72ch}
+.vv-faq-resposta a{color:var(--vv-ouro);text-decoration:underline;text-underline-offset:3px}
+.vv-faq-resposta strong{color:var(--vv-texto);font-weight:600}
+@media(prefers-reduced-motion:reduce){.vv-faq-seta{transition:none}}
+
+/* Páginas de erro */
+.vv-erro{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.vv-erro-marca{width:84px;height:auto;margin-bottom:18px;opacity:.9}
+.vv-erro h2{font-family:var(--vv-titulo);font-style:italic;font-weight:400;font-size:clamp(32px,5vw,46px);line-height:1.1;margin:0;color:var(--vv-texto);text-wrap:balance}
+.vv-erro p{color:var(--vv-texto-2);max-width:46ch;line-height:1.6;margin:10px 0 8px;text-wrap:pretty}
+.vv-erro .actions{justify-content:center}
+.vv-erro-solta{display:block;min-height:100vh}
