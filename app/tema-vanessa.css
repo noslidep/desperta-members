@@ -221,3 +221,8 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
 @media(min-width:721px){.app-shell .topbar{display:none}}
 .topbar-marca{display:flex;align-items:center;gap:12px}
 .topbar-marca img{width:46px;height:auto}
+
+/* Preenchimento automático do navegador: mantém o campo escuro em vez de branco. */
+:is(.app-shell,.login-page) .field input:-webkit-autofill,
+:is(.app-shell,.login-page) .field input:-webkit-autofill:hover,
+:is(.app-shell,.login-page) .field input:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 1000px #0a1a2e inset;transition:background-color 9999s ease-out}
