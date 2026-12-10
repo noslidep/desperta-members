@@ -21,7 +21,7 @@ export default async function Login({ searchParams }) {
         <div className="login-links">
           {!demo && <Link href="/recuperar-senha">Primeiro acesso ou esqueci a senha</Link>}
         </div>
-        <p className="login-nota">O acesso é liberado pela equipe ou na compra de um dos programas da Vanessa Vieira.</p>
+        <p className="login-nota">Seu acesso é liberado assim que sua inscrição é confirmada.</p>
       </section>
     </main>
   )

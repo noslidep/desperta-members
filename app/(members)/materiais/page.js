@@ -8,7 +8,7 @@ export default async function Materials() {
       <div>
         <span className="eyebrow">Biblioteca</span>
         <h3 style={{ fontSize: 30 }}>Materiais</h3>
-        <p>Workbooks, checklists e ferramentas dos conteúdos liberados para você.</p>
+        <p>Workbooks e ferramentas para sair da teoria e colocar em prática.</p>
       </div>
     </div>
 

@@ -11,8 +11,8 @@ export default async function Programs() {
       <div className="section-head">
         <div>
           <span className="eyebrow">Sua área</span>
-          <h3 style={{ fontSize: 30 }}>Meus Acessos</h3>
-          <p>Entre nos conteúdos liberados para sua conta e acompanhe sua evolução.</p>
+          <h3 style={{ fontSize: 30 }}>Meus programas</h3>
+          <p>Tudo o que já é seu. Sem pressa, mas sem parar: constância vale mais que velocidade.</p>
         </div>
       </div>
 
@@ -26,7 +26,7 @@ export default async function Programs() {
         {mine.length ? (
           <div className="grid grid-3">{mine.map(item => <ProgramCard key={item.id} program={item} />)}</div>
         ) : (
-          <div className="card empty">Você ainda não possui nenhum conteúdo liberado.</div>
+          <div className="card empty">Você ainda não tem programas liberados. Se já se inscreveu, fale com o suporte.</div>
         )}
       </section>
 
@@ -34,8 +34,8 @@ export default async function Programs() {
         <section className="section">
           <div className="section-head">
             <div>
-              <h3>Outros conteúdos da Vanessa</h3>
-              <p>Veja as capas de outros conteúdos disponíveis. O cadeado indica que o acesso ainda não está liberado.</p>
+              <h3>Próximos passos da sua jornada</h3>
+              <p>Quando sentir que é hora de ir além, eles estão aqui. O cadeado mostra o que ainda não faz parte do seu acesso.</p>
             </div>
           </div>
           <div className="grid grid-3">{locked.map(item => <ProgramCard key={item.id} program={item} />)}</div>
