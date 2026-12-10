@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation'
 // No computador fica escondida (o menu lateral já mostra a marca); no celular é o cabeçalho
 // e diz em que parte da área a aluna está.
 const titulos = [
-  ['/dashboard', 'Início'], ['/programas', 'Meus programas'], ['/aulas', 'Aula'], ['/eventos', 'Eventos'],
+  ['/dashboard', 'Início'], ['/programas', 'Meus programas'], ['/aulas', 'Aula'], ['/audios', 'Áudio do dia'], ['/eventos', 'Eventos'],
   ['/agenda', 'Agenda'], ['/materiais', 'Materiais'], ['/certificados', 'Certificados'],
   ['/suporte', 'Suporte'], ['/minha-conta', 'Minha Conta']
 ]

@@ -351,3 +351,45 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
 .vv-erro p{color:var(--vv-texto-2);max-width:46ch;line-height:1.6;margin:10px 0 8px;text-wrap:pretty}
 .vv-erro .actions{justify-content:center}
 .vv-erro-solta{display:block;min-height:100vh}
+
+/* ---------- V1.22 — Áudio do dia ---------- */
+.vv-audio-quando{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--vv-ouro)}
+.vv-audio-hoje{padding:30px 32px;border-color:var(--vv-linha);background:radial-gradient(ellipse at 0% 0%,rgba(229,171,74,.10),transparent 60%),var(--vv-superficie)}
+.vv-audio-hoje h2{font-family:var(--vv-titulo);font-style:italic;font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:8px 0 8px;color:var(--vv-texto);text-wrap:balance}
+.vv-audio-hoje>p{color:var(--vv-texto-2);line-height:1.6;max-width:62ch;margin:0 0 22px}
+.vv-audio-lista{display:flex;flex-direction:column;border:1px solid var(--vv-linha-fria);border-radius:18px;overflow:hidden;background:var(--vv-superficie)}
+.vv-audio-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1.1fr);gap:24px;align-items:center;padding:18px 22px}
+.vv-audio-item+.vv-audio-item{border-top:1px solid var(--vv-linha-fria)}
+.vv-audio-item strong{display:block;font-size:16px;font-weight:600;color:var(--vv-texto);margin-top:4px}
+.vv-audio-item p{margin:4px 0 0;color:var(--vv-texto-2);font-size:14px;line-height:1.5}
+.vv-audio-item .vv-audio-quando{font-weight:500;color:var(--vv-texto-2)}
+.vv-audio-dia{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;padding:24px 28px;margin-top:22px;border-color:var(--vv-linha)}
+.vv-audio-dia h3{font-family:var(--vv-titulo);font-style:italic;font-weight:400;font-size:26px;line-height:1.15;margin:8px 0 10px;color:var(--vv-texto)}
+
+/* Player */
+.vv-player{display:flex;align-items:center;gap:16px;min-width:0}
+.vv-player-play{flex:none;width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--vv-ouro-grad);color:var(--vv-marinho);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.vv-player.is-destaque .vv-player-play{width:64px;height:64px}
+.vv-player-play:active{transform:scale(.94)}
+.vv-player-play:focus-visible,.vv-player-ctrl button:focus-visible{outline:2px solid var(--vv-ouro);outline-offset:3px}
+.vv-player-corpo{flex:1;min-width:0}
+.vv-player-barra{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;margin:0;cursor:pointer}
+.vv-player-barra::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--vv-ouro) var(--pct),rgba(228,235,246,.14) var(--pct))}
+.vv-player-barra::-moz-range-track{height:4px;border-radius:4px;background:rgba(228,235,246,.14)}
+.vv-player-barra::-moz-range-progress{height:4px;border-radius:4px;background:var(--vv-ouro)}
+.vv-player-barra::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#F9F0BB;margin-top:-5px;border:0}
+.vv-player-barra::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#F9F0BB;border:0}
+.vv-player-linha{display:flex;align-items:center;gap:12px;margin-top:4px}
+.vv-player-tempo{font-size:13px;color:var(--vv-texto-2);font-variant-numeric:tabular-nums}
+.vv-player-ouvido{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#7fdcb2}
+.vv-player-ctrl{margin-left:auto;display:flex;align-items:center;gap:4px}
+.vv-player-ctrl button{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:10px;background:transparent;color:var(--vv-texto-2)}
+.vv-player-ctrl button:hover{background:var(--vv-superficie-2);color:#fff}
+.vv-player-ctrl .vv-player-vel{width:auto;min-width:46px;padding:0 8px;font-size:13px;font-weight:600;border:1px solid var(--vv-linha-fria);font-variant-numeric:tabular-nums}
+.vv-player.is-erro{color:var(--vv-texto-2);font-size:14px}
+@media(max-width:720px){
+  .vv-audio-hoje{padding:24px 20px}
+  .vv-audio-item{grid-template-columns:1fr;gap:12px;padding:18px}
+  .vv-audio-dia{grid-template-columns:1fr;gap:14px;padding:22px 20px}
+}
+@media(prefers-reduced-motion:reduce){.vv-player-play{transition:none}}
