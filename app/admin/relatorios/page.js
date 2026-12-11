@@ -80,11 +80,11 @@ export default async function Relatorios({ searchParams }) {
                   <div className="table-sub">{a.tarefas30} tarefa(s) do áudio marcada(s)</div>
                   {a.ultimaAula && <div className="table-sub">Última: {a.ultimaAula.titulo}</div>}
                 </td>
-                <td className="relatorio-acoes">
+                <td><div className="relatorio-acoes">
                   {chamar && <a className="btn btn-primary btn-small" target="_blank" rel="noopener noreferrer"
                     href={`https://wa.me/${fone}?text=${encodeURIComponent(mensagemRetorno(a))}`}>Chamar no WhatsApp</a>}
                   <Link prefetch={false} className="btn btn-secondary btn-small" href={`/admin/alunas/${a.id}`}>Ver aluna →</Link>
-                </td>
+                </div></td>
               </tr>
             })}
             {!lista.length && <tr><td colSpan="6"><div className="empty">Nenhuma aluna neste filtro.</div></td></tr>}
