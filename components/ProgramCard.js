@@ -3,6 +3,8 @@ import Image from 'next/image'
 import ProgressBar from './ProgressBar'
 import AppIcon from './AppIcon'
 import { getContentType } from '../lib/content-types'
+import { linkConvite } from '../lib/convite'
+import ConviteForm from './ConviteForm'
 
 function accessStateLabel(program) {
   if (program.status === 'coming_soon' || program.access_state === 'coming_soon') return 'Em breve'
@@ -12,23 +14,34 @@ function accessStateLabel(program) {
   return 'Acesso bloqueado'
 }
 
-export default function ProgramCard({ program }) {
+export default function ProgramCard({ program, profile }) {
   const type = getContentType(program.content_type)
   const locked = !program.enrolled
+  const form = locked ? linkConvite(program, profile) : null
 
   if (locked) {
+    // V1.27 — Quem ainda não tem o programa vê um convite (capa clara, descrição e
+    // "Quero saber mais"), não um cadeado. Acesso pausado/expirado continua avisando
+    // e manda para o suporte.
+    const perdido = ['paused', 'expired', 'cancelled'].includes(program.access_state)
+    const emBreve = program.status === 'coming_soon' || program.access_state === 'coming_soon'
     return (
-      <article className="card program-card program-card-locked program-card-premium" aria-label={`${program.title} — ${accessStateLabel(program)}`}>
-        <div className="program-cover program-cover-locked">
+      <article className={`card program-card program-card-premium vv-convite-card${perdido ? ' is-perdido' : ''}`}>
+        <div className="program-cover">
           {program.cover_url ? (
             <Image src={program.cover_url} fill unoptimized sizes="(max-width:720px) 100vw, 33vw" style={{ objectFit: 'cover' }} alt={program.title} />
           ) : (
             <div className="program-cover-fallback">{program.title}</div>
           )}
-          <div className="locked-shade" />
           <span className="content-type-badge">{type.label}</span>
-          <span className="lock-badge" aria-hidden="true"><AppIcon name="lock" size={17} /></span>
-          <div className="locked-cover-copy"><strong>{program.title}</strong><span>{accessStateLabel(program)}</span></div>
+          <span className="vv-convite-selo">{perdido ? accessStateLabel(program) : emBreve ? 'Em breve' : 'Conheça'}</span>
+        </div>
+        <div className="program-body">
+          <h4>{program.title}</h4>
+          <p>{program.subtitle || program.description}</p>
+          {perdido
+            ? <Link prefetch={false} className="btn btn-secondary btn-dynamic program-card-action" href="/suporte">Falar com o suporte<span className="btn-arrow"><AppIcon name="arrow" size={16} /></span></Link>
+            : form && <ConviteForm form={form} titulo={program.title} rotulo={emBreve ? 'Quero ser avisada' : 'Quero saber mais'} />}
         </div>
       </article>
     )
