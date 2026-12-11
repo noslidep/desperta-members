@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { analisarImportacao, aplicarImportacao } from '../app/admin/alunas/importar/actions'
+import MensagemWhatsApp from './MensagemWhatsApp'
 
 const dataBR = d => d ? `${d.slice(8, 10)}/${d.slice(5, 7)}/${d.slice(0, 4)}` : '—'
 const SITUACAO = { nova: ['Nova', 'access-active'], existente: ['Já existe', 'access-completed'], invalida: ['Não importa', 'access-cancelled'] }
@@ -44,14 +45,15 @@ export default function ImportarGestor() {
     const ok = resultado.filter(r => r.ok), falhas = resultado.filter(r => !r.ok)
     return <div className="card card-pad">
       <h3 style={{ color: '#071b3e', marginTop: 0 }}>Importação concluída</h3>
-      <p className="muted">{ok.length} aluna(s) atualizada(s){falhas.length ? `, ${falhas.length} com erro` : ''}.</p>
-      <table className="table"><thead><tr><th>Aluna</th><th>Conta</th><th>Convite</th><th>Programas liberados/estendidos</th><th>Situação</th></tr></thead><tbody>
+      <p className="muted">{ok.length} aluna(s) atualizada(s){falhas.length ? `, ${falhas.length} com erro` : ''}. Use <b>Copiar mensagem de WhatsApp</b> para mandar a cada aluna o passo a passo do primeiro acesso.</p>
+      <table className="table"><thead><tr><th>Aluna</th><th>Conta</th><th>Convite</th><th>Programas liberados/estendidos</th><th>Situação</th><th>Avisar a aluna</th></tr></thead><tbody>
         {resultado.map(r => <tr key={r.ref}>
           <td><strong>{r.nome}</strong><div className="table-sub">{r.email}</div></td>
           <td>{r.conta === 'nova' ? 'Criada' : 'Já existia'}</td>
           <td>{r.convite || '—'}</td>
           <td>{r.ok ? r.programas : '—'}</td>
           <td>{r.ok ? (r.pausa ? <span className="access-pill access-paused">Pausada (atraso)</span> : <span className="access-pill access-active">Liberada</span>) : <span className="alert-error" style={{ padding: '2px 8px', borderRadius: 6 }}>{r.erro}</span>}</td>
+          <td>{r.ok && <MensagemWhatsApp nome={r.nome} email={r.email} telefone={r.telefone} compacto />}</td>
         </tr>)}
       </tbody></table>
       <div className="actions"><Link prefetch={false} className="btn btn-primary" href="/admin/alunas">Ver alunas</Link><button className="btn btn-secondary" onClick={() => { setResultado(null); setTexto('') }}>Importar outro arquivo</button></div>

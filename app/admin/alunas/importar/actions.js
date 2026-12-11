@@ -81,7 +81,7 @@ export async function aplicarImportacao(texto, refs, enviarConvite) {
     const resultado = []
 
     for (const l of linhas) {
-      const r = { ref: l.ref, nome: l.nome, email: l.email, ok: true, conta: l.situacao, convite: null, erro: null, programas: 0, pausa: l.financeiro === 'pausa' }
+      const r = { ref: l.ref, nome: l.nome, email: l.email, telefone: l.telefone, ok: true, conta: l.situacao, convite: null, erro: null, programas: 0, pausa: l.financeiro === 'pausa' }
       try {
         let userId = l.perfilId
         if (!userId) {

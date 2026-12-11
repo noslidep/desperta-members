@@ -4,6 +4,7 @@ import {getStudentAccessAdmin} from '../../../../lib/data'
 import {saveStudentAccess,updateStudentProfile,sendStudentPasswordLink,deleteStudent} from '../actions'
 import DeleteStudentForm from '../../../../components/DeleteStudentForm'
 import {definirPausaManual} from '../importar/actions'
+import MensagemWhatsApp from '../../../../components/MensagemWhatsApp'
 
 function dateValue(value){
  if(!value)return''
@@ -49,6 +50,8 @@ export default async function StudentAccessPage({params,searchParams}){
      <input type="hidden" name="student_id" value={student.id}/>
      <button className="btn btn-primary" type="submit">Enviar link para criar / redefinir senha</button>
     </form>
+    <p className="muted" style={{marginTop:14}}>Ou mande pelo WhatsApp o passo a passo do primeiro acesso:</p>
+    <MensagemWhatsApp nome={student.full_name} email={student.email} telefone={student.phone}/>
     <div className="stat access-stat"><strong>{activeCount}</strong><span>conteúdos liberados agora</span></div>
    </div>
   </div>
