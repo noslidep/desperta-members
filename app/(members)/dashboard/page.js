@@ -4,6 +4,7 @@ import ProgramCard from '../../../components/ProgramCard'
 import ProgressBar from '../../../components/ProgressBar'
 import AppIcon from '../../../components/AppIcon'
 import AudioPlayer from '../../../components/AudioPlayer'
+import TarefasDoAudio from '../../../components/TarefasDoAudio'
 import { getCurrentProfile, getMyPrograms, getEvents, getMaterials, getAnnouncements, getAudios } from '../../../lib/data'
 import { getContentType } from '../../../lib/content-types'
 
@@ -95,6 +96,7 @@ export default async function Dashboard() {
         <Link prefetch={false} href="/audios" className="section-link">Todos os áudios <AppIcon name="arrow" size={16} /></Link>
       </div>
       <AudioPlayer audio={audio} destaque />
+      <TarefasDoAudio audio={audio} compacto deHoje={audioDeHoje} />
     </section>}
 
     <section className="vv-linha2">
