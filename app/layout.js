@@ -10,7 +10,8 @@ const playfair = Playfair_Display({ subsets: ['latin'], style: ['italic', 'norma
 export const metadata = {
   title: 'Área de Membros Vanessa Vieira',
   description: 'Área de Membros Vanessa Vieira: programas, encontros e materiais da sua jornada.',
-  icons: { icon: '/icone-vanessa.png' }
+  icons: { icon: '/icone-vanessa.png' },
+  robots: { index: false, follow: false }
 }
 
 export default function RootLayout({ children }) {

@@ -16,7 +16,7 @@ const items = [
   ['/materiais', 'materials', 'Materiais'],
   ['/certificados', 'award', 'Certificados'],
   ['/suporte', 'support', 'Suporte'],
-  ['/minha-conta', 'user', 'Minha Conta']
+  ['/minha-conta', 'user', 'Minha conta']
 ]
 // No celular cabem 4 abas + "Mais"; o resto abre numa gaveta.
 const abasCelular = items.slice(0, 4)

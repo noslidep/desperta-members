@@ -9,7 +9,7 @@ import { usePathname } from 'next/navigation'
 const titulos = [
   ['/dashboard', 'Início'], ['/programas', 'Meus programas'], ['/aulas', 'Aula'], ['/audios', 'Áudio do dia'], ['/eventos', 'Eventos'],
   ['/agenda', 'Agenda'], ['/materiais', 'Materiais'], ['/certificados', 'Certificados'],
-  ['/suporte', 'Suporte'], ['/minha-conta', 'Minha Conta']
+  ['/suporte', 'Suporte'], ['/minha-conta', 'Minha conta']
 ]
 
 export default function Topbar({ title }) {

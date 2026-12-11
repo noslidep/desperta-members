@@ -14,6 +14,7 @@ function mensagemAmigavel(msg) {
 }
 
 export default function LoginForm({ demo = false, initialError = '' }) {
+  const [verSenha, setVerSenha] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(initialError || '')
 
@@ -65,7 +66,7 @@ export default function LoginForm({ demo = false, initialError = '' }) {
         </div>
         <div className="field">
           <label>Senha</label>
-          <input name="password" type="password" placeholder="••••••••" required={!demo} autoComplete="current-password" />
+          <div className="vv-senha"><input name="password" type={verSenha ? 'text' : 'password'} placeholder="••••••••" required={!demo} autoComplete="current-password" /><button type="button" className="vv-senha-ver" onClick={() => setVerSenha(v => !v)} aria-label={verSenha ? 'Esconder senha' : 'Mostrar senha'} aria-pressed={verSenha}>{verSenha ? 'Esconder' : 'Mostrar'}</button></div>
         </div>
         <button className="btn btn-primary" style={{ width: '100%' }} disabled={loading}>
           {loading ? 'Entrando…' : demo ? 'Entrar no protótipo' : 'Entrar'}
