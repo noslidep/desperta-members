@@ -4,7 +4,7 @@ import Image from 'next/image'
 export default function TelaErro({ titulo, texto, children }) {
   return <div className="page vv-erro">
     <Image src="/icone-vanessa.png" width={240} height={123} alt="" className="vv-erro-marca" />
-    <h2>{titulo}</h2>
+    <h1>{titulo}</h1>
     <p>{texto}</p>
     <div className="actions">{children}</div>
   </div>

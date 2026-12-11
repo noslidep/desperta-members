@@ -14,7 +14,7 @@ export default async function Login({ searchParams }) {
       <section className="login-panel">
         <Image className="login-logo" src="/logo-vanessa.png" width={640} height={333} alt="Vanessa Vieira" priority />
         <span className="eyebrow">Área de Membros</span>
-        <h2>Bem-vinda de volta, <span className="texto-ouro">mulher.</span></h2>
+        <h1>Bem-vinda de volta, <span className="texto-ouro">mulher.</span></h1>
         <p>Sua rota continua daqui. Entre com o e-mail da sua compra.</p>
         {demo && <div className="alert alert-info"><strong>Modo demonstração ativo.</strong><br />Você pode entrar sem Supabase configurado.</div>}
         <LoginForm demo={demo} initialError={q?.erro || ''} />

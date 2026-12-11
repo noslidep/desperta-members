@@ -506,3 +506,30 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
 .vv-convite-corpo{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .vv-convite-corpo iframe{display:block;width:100%;height:820px;border:0;background:#001121}
 @media(prefers-reduced-motion:reduce){.vv-convite,.vv-convite-janela{animation:none!important}}
+
+/* ---------- V1.28 — Polimento pós-avaliação ---------- */
+/* Fundo escuro mesmo quando a página rola além do fim (antes aparecia faixa cinza). */
+html{background:#001121}
+/* Menu lateral cabe em 800 px de altura: itens mais justos e rolagem própria se faltar espaço. */
+@media(min-width:721px){
+  .app-shell .sidebar{overflow-y:auto;overscroll-behavior:contain}
+  .app-shell .nav-premium{gap:4px}
+  .app-shell .nav-premium a,.app-shell .nav-bottom-link{min-height:44px;padding-block:8px}
+}
+/* Nada abaixo de 12 px. */
+.app-shell .content-type-badge{font-size:12px}
+.app-shell .program-progress-meta{font-size:12px}
+/* Títulos h1 nas telas de login e de erro mantêm o visual de antes. */
+.login-page .login-panel h1{font-family:var(--vv-titulo);font-style:italic;font-weight:600;font-size:50px;line-height:1.05;color:var(--vv-texto);margin:14px 0 14px;text-wrap:balance}
+@media(max-width:720px){.login-page .login-panel h1{font-size:38px}}
+.vv-erro h1{font-family:var(--vv-titulo);font-style:italic;font-weight:400;font-size:clamp(32px,5vw,46px);line-height:1.1;margin:0;color:var(--vv-texto);text-wrap:balance}
+/* Mostrar senha */
+.vv-senha{position:relative}
+.vv-senha input{padding-right:96px!important;width:100%}
+.vv-senha-ver{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:36px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--vv-ouro);font:600 13px var(--vv-sans);cursor:pointer}
+.vv-senha-ver:focus-visible{outline:2px solid var(--vv-ouro);outline-offset:2px}
+/* Aula no celular: "Voltar ao programa" numa linha própria acima do título. */
+@media(max-width:720px){
+  .app-shell .section-head:has(.vv-voltar-aula){flex-direction:column-reverse;align-items:flex-start;gap:0}
+  .vv-voltar-aula{margin:0 0 6px}
+}

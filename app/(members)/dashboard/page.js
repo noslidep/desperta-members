@@ -121,20 +121,20 @@ export default async function Dashboard() {
 
     <section className="section">
       <div className="section-head">
-        <div><span className="section-kicker">Sua rota</span><h3>Meus programas</h3></div>
+        <div><h3>Meus programas</h3></div>
         <Link prefetch={false} href="/programas" className="section-link">Ver todos <AppIcon name="arrow" size={16} /></Link>
       </div>
       {mine.length ? <div className="grid grid-3">{mine.slice(0, 3).map(item => <ProgramCard key={item.id} program={item} />)}</div> : <div className="card empty">Seu acesso ainda não apareceu por aqui. Se você acabou de se inscrever, fale com o suporte.</div>}
     </section>
 
     {locked.length > 0 && <section className="section">
-      <div className="section-head"><div><span className="section-kicker">Descubra</span><h3>Próximos passos da sua jornada</h3><p>Quando sentir que é hora de ir além, eles estão aqui.</p></div></div>
+      <div className="section-head"><div><h3>Próximos passos da sua jornada</h3><p>Quando sentir que é hora de ir além, eles estão aqui.</p></div></div>
       <div className="grid grid-3">{locked.slice(0, 3).map(item => <ProgramCard key={item.id} program={item} profile={profile} />)}</div>
     </section>}
 
     {materials.length > 0 && <section className="section">
       <div className="section-head">
-        <div><span className="section-kicker">Biblioteca</span><h3>Para colocar em prática</h3></div>
+        <div><h3>Para colocar em prática</h3></div>
         <Link prefetch={false} href="/materiais" className="section-link">Abrir biblioteca <AppIcon name="arrow" size={16} /></Link>
       </div>
       <div className="card list resource-card">
