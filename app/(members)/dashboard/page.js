@@ -5,7 +5,8 @@ import ProgressBar from '../../../components/ProgressBar'
 import AppIcon from '../../../components/AppIcon'
 import AudioPlayer from '../../../components/AudioPlayer'
 import TarefasDoAudio from '../../../components/TarefasDoAudio'
-import { getCurrentProfile, getMyPrograms, getEvents, getMaterials, getAnnouncements, getAudios } from '../../../lib/data'
+import { getCurrentProfile, getMyPrograms, getEvents, getMaterials, getAnnouncements, getAudios, getAcessoPausado } from '../../../lib/data'
+import AcessoPausado from '../../../components/AcessoPausado'
 import { getContentType } from '../../../lib/content-types'
 
 const FUSO = 'America/Sao_Paulo'
@@ -53,8 +54,8 @@ function aulasTexto(item) {
 }
 
 export default async function Dashboard() {
-  const [profile, contents, events, materials, ann, audios] = await Promise.all([
-    getCurrentProfile(), getMyPrograms(), getEvents(), getMaterials(), getAnnouncements(), getAudios(1)
+  const [profile, contents, events, materials, ann, audios, pausada] = await Promise.all([
+    getCurrentProfile(), getMyPrograms(), getEvents(), getMaterials(), getAnnouncements(), getAudios(1), getAcessoPausado()
   ])
   const audio = audios[0]
   const audioDeHoje = audio?.published_on === new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(new Date())
@@ -75,7 +76,7 @@ export default async function Dashboard() {
       {active && <span className="vv-topo-meta">{active.title} • {active.progress || 0}% concluído</span>}
     </header>
 
-    {active ? <section className="vv-continuar">
+    {pausada ? <AcessoPausado /> : active ? <section className="vv-continuar">
       <Link prefetch={false} href={`/programas/${active.slug}`} className="vv-continuar-capa" aria-label={`${activeType.continueLabel}: ${active.title}`}>
         <Image src={active.cover_url || '/formula-gestao-vendas.png'} width={1600} height={900} alt={active.title} unoptimized />
       </Link>
@@ -89,7 +90,7 @@ export default async function Dashboard() {
       </div>
     </section> : <section className="card vv-vazio">Seu acesso ainda não apareceu por aqui. Se você acabou de se inscrever, fale com o suporte que a gente resolve.</section>}
 
-    {audio && <section className="card vv-audio-dia">
+    {audio && !pausada && <section className="card vv-audio-dia">
       <div className="vv-audio-dia-txt">
         <span className="vv-audio-quando"><AppIcon name="headphones" size={16} />{audioDeHoje ? 'Áudio de hoje' : 'Último áudio'}</span>
         <h3>{audio.title}</h3>

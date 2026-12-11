@@ -3,13 +3,15 @@ import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
 import ProgressBar from '../../../../components/ProgressBar'
-import { getProgramBySlug } from '../../../../lib/data'
+import { getProgramBySlug, getAcessoPausado } from '../../../../lib/data'
+import AcessoPausado from '../../../../components/AcessoPausado'
 import { getContentType } from '../../../../lib/content-types'
 
 function dur(s) { if (!s) return ''; return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` }
 
 export default async function Program({ params }) {
   const { slug } = await params
+  if (await getAcessoPausado()) return <div className="page"><AcessoPausado /></div>
   const data = await getProgramBySlug(slug)
   if (!data) notFound()
   const { program, modules } = data

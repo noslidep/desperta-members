@@ -1,20 +1,21 @@
 import AudioPlayer from '../../../components/AudioPlayer'
 import TarefasDoAudio from '../../../components/TarefasDoAudio'
-import { getAudios } from '../../../lib/data'
+import { getAudios, getAcessoPausado } from '../../../lib/data'
+import AcessoPausado from '../../../components/AcessoPausado'
 
 const FUSO = 'America/Sao_Paulo'
 const hojeSP = () => new Intl.DateTimeFormat('en-CA', { timeZone: FUSO }).format(new Date())
 const dataLonga = d => { const t = new Date(`${d}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }); return t.charAt(0).toUpperCase() + t.slice(1) }
 
 export default async function Audios() {
-  const audios = await getAudios()
+  const [audios, pausada] = await Promise.all([getAudios(), getAcessoPausado()])
   const [ultimo, ...anteriores] = audios
   const ehHoje = ultimo?.published_on === hojeSP()
 
   return <div className="page vv-audios">
     <div className="section-head"><div><h1 className="vv-titulo-pagina">Áudio do dia</h1><p>Alguns minutos com a Vanessa para começar o dia com direção. Ouça no seu ritmo.</p></div></div>
 
-    {ultimo ? <article className="card vv-audio-hoje">
+    {pausada ? <AcessoPausado compacto /> : ultimo ? <article className="card vv-audio-hoje">
       <span className="vv-audio-quando">{ehHoje ? 'Hoje' : dataLonga(ultimo.published_on)}</span>
       <h2>{ultimo.title}</h2>
       {ultimo.description && <p>{ultimo.description}</p>}
