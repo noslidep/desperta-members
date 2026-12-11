@@ -565,3 +565,5 @@ html{background:#001121}
 .vv-audio-transcricao summary{cursor:pointer;font-weight:600;color:#071b3e;font-size:14px}
 .vv-audio-transcricao textarea{width:100%;margin-top:8px}
 @media(max-width:720px){.vv-audio-passo{flex-direction:column;align-items:stretch}}
+.vv-audio-passo-botoes{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:720px){.vv-audio-passo-botoes>*{flex:1}}

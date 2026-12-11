@@ -32,17 +32,19 @@ export function mensagemWhatsApp({ titulo, descricao, tarefas }) {
   ].filter(Boolean).join('\n')
 }
 
-export default function AudioDoDiaForm({ action, gerar, hoje, demo = false }) {
-  const [titulo, setTitulo] = useState('')
-  const [descricao, setDescricao] = useState('')
-  const [tarefas, setTarefas] = useState(['', '', ''])
-  const [transcricao, setTranscricao] = useState('')
-  const [arquivo, setArquivo] = useState({ url: '', duracao: '', nome: '' })
+export default function AudioDoDiaForm({ action, gerar, hoje, demo = false, inicial = null, cancelarHref = '/admin/audios' }) {
+  const editando = Boolean(inicial?.id)
+  const [titulo, setTitulo] = useState(inicial?.title || '')
+  const [descricao, setDescricao] = useState(inicial?.description || '')
+  const [tarefas, setTarefas] = useState([0, 1, 2].map(i => inicial?.tasks?.[i] || ''))
+  const [transcricao, setTranscricao] = useState(inicial?.transcript || '')
+  const [arquivo, setArquivo] = useState({ url: inicial?.file_url || '', duracao: inicial?.duration_seconds ? String(inicial.duration_seconds) : '', nome: editando ? 'áudio atual' : '' })
   const [etapa, setEtapa] = useState({ ocupado: false, texto: '', erro: '', pronto: false })
   const [copiado, setCopiado] = useState(false)
   const inputRef = useRef(null)
 
   async function pedirIA(url) {
+    if (editando && (titulo || tarefas.some(Boolean)) && !window.confirm('A IA vai substituir o título, o resumo e as tarefas atuais. Continuar?')) return
     setEtapa({ ocupado: true, texto: 'A IA está ouvindo o áudio e escrevendo… (leva uns 20 segundos)', erro: '', pronto: false })
     const r = await gerar(url)
     if (!r?.ok) { setEtapa({ ocupado: false, texto: '', erro: r?.erro || 'A IA não respondeu.', pronto: false }); return }
@@ -87,17 +89,21 @@ export default function AudioDoDiaForm({ action, gerar, hoje, demo = false }) {
   const tarefa = (i, v) => setTarefas(t => t.map((x, j) => j === i ? v : x))
 
   return <form action={action} className="card admin-editor-form vv-audio-form">
-    <h3 style={{ marginTop: 0, color: '#071b3e' }}>Novo áudio</h3>
+    <h3 style={{ marginTop: 0, color: '#071b3e' }}>{editando ? 'Editar áudio' : 'Novo áudio'}</h3>
+    {editando && <input type="hidden" name="id" value={inicial.id} />}
 
     <div className="vv-audio-passo">
       <div>
-        <strong>1. Escolha o áudio</strong>
-        <p>Pode ser o áudio do WhatsApp (.ogg), MP3 ou M4A. A área converte e a IA preenche o resto.</p>
+        <strong>{editando ? 'Áudio' : '1. Escolha o áudio'}</strong>
+        <p>{editando ? 'Mantenha o áudio atual ou troque por outro. A IA pode reescrever título, resumo e tarefas a partir dele.' : 'Pode ser o áudio do WhatsApp (.ogg), MP3 ou M4A. A área converte e a IA preenche o resto.'}</p>
       </div>
-      <label className={`btn btn-primary ${etapa.ocupado ? 'is-disabled' : ''}`}>
+      <div className="vv-audio-passo-botoes">
+      {editando && <button type="button" className="btn btn-primary" onClick={() => pedirIA(arquivo.url)} disabled={etapa.ocupado || !arquivo.url}>Gerar com IA</button>}
+      <label className={`btn ${editando ? 'btn-secondary' : 'btn-primary'} ${etapa.ocupado ? 'is-disabled' : ''}`}>
         {arquivo.url ? 'Trocar áudio' : 'Escolher áudio'}
         <input ref={inputRef} type="file" accept="audio/*,.ogg,.opus" onChange={escolher} disabled={etapa.ocupado} hidden />
       </label>
+      </div>
     </div>
     {arquivo.nome && <small className="upload-success">Áudio: {arquivo.nome}{arquivo.duracao ? ` • ${Math.floor(arquivo.duracao / 60)}:${String(arquivo.duracao % 60).padStart(2, '0')}` : ''}</small>}
     {etapa.texto && <div className={`vv-audio-status ${etapa.ocupado ? 'is-busy' : ''}`} role="status">{etapa.texto}</div>}
@@ -109,7 +115,7 @@ export default function AudioDoDiaForm({ action, gerar, hoje, demo = false }) {
 
     <div className="grid grid-2">
       <div className="field"><label htmlFor="au-title">Título</label><input id="au-title" name="title" required value={titulo} onChange={e => setTitulo(e.target.value)} placeholder="A IA sugere a partir do áudio" /></div>
-      <div className="field"><label htmlFor="au-date">Data</label><input id="au-date" name="published_on" type="date" defaultValue={hoje} required /></div>
+      <div className="field"><label htmlFor="au-date">Data</label><input id="au-date" name="published_on" type="date" defaultValue={inicial?.published_on || hoje} required /></div>
     </div>
     <div className="field"><label htmlFor="au-desc">Resumo para a aluna</label><textarea id="au-desc" name="description" rows={2} value={descricao} onChange={e => setDescricao(e.target.value)} placeholder="Uma ou duas frases sobre o que ela vai ouvir." /></div>
     <div className="field">
@@ -121,8 +127,13 @@ export default function AudioDoDiaForm({ action, gerar, hoje, demo = false }) {
     {transcricao && <details className="vv-audio-transcricao"><summary>Ver transcrição</summary><textarea rows={8} value={transcricao} onChange={e => setTranscricao(e.target.value)} aria-label="Transcrição" /></details>}
 
     <div className="actions">
-      <button className="btn btn-primary" name="status" value="published" disabled={etapa.ocupado || !arquivo.url}>Publicar</button>
-      <button className="btn btn-secondary" name="status" value="draft" disabled={etapa.ocupado || !arquivo.url}>Salvar sem publicar</button>
+      {editando ? <>
+        <button className="btn btn-primary" name="status" value={inicial.status === 'draft' ? 'draft' : 'published'} disabled={etapa.ocupado || !arquivo.url}>Salvar alterações</button>
+        <a className="btn btn-secondary" href={cancelarHref}>Cancelar</a>
+      </> : <>
+        <button className="btn btn-primary" name="status" value="published" disabled={etapa.ocupado || !arquivo.url}>Publicar</button>
+        <button className="btn btn-secondary" name="status" value="draft" disabled={etapa.ocupado || !arquivo.url}>Salvar sem publicar</button>
+      </>}
       <button type="button" className="btn btn-secondary" onClick={copiar} disabled={!titulo}>{copiado ? 'Mensagem copiada' : 'Copiar mensagem para o WhatsApp'}</button>
     </div>
   </form>

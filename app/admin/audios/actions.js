@@ -33,6 +33,32 @@ export async function createAudio(fd) {
   atualizar(); voltar({ ok: 'publicado' })
 }
 
+export async function updateAudio(fd) {
+  if (isDemo()) voltar({ ok: 'demo' })
+  await assertAdmin()
+  const id = text(fd, 'id'), title = text(fd, 'title'), file_url = text(fd, 'file_url')
+  if (!id) voltar({ erro: 'Áudio não encontrado.' })
+  if (!title) voltar({ erro: 'Informe o título do áudio.', editar: id })
+  if (!file_url) voltar({ erro: 'O áudio está sem arquivo.', editar: id })
+  const db = createAdminClient()
+  const { data: antes } = await db.from('audios').select('file_url').eq('id', id).maybeSingle()
+  const dur = Number.parseInt(text(fd, 'duration_seconds'), 10)
+  const row = {
+    title, file_url,
+    description: text(fd, 'description') || null,
+    published_on: text(fd, 'published_on') || undefined,
+    duration_seconds: Number.isFinite(dur) && dur > 0 ? dur : null,
+    status: text(fd, 'status') === 'draft' ? 'draft' : 'published',
+    tasks: [0, 1, 2].map(i => text(fd, `task_${i}`)).filter(Boolean),
+    transcript: text(fd, 'transcript') || null
+  }
+  const { error } = await db.from('audios').update(row).eq('id', id)
+  if (error) voltar({ erro: error.message, editar: id })
+  // Trocou o arquivo: apaga o antigo da pasta.
+  if (antes?.file_url && antes.file_url !== file_url) { const ref = parseStorageUri(antes.file_url); if (ref) await db.storage.from(ref.bucket).remove([ref.path]) }
+  atualizar(); voltar({ ok: 'salvo' })
+}
+
 export async function setAudioStatus(fd) {
   if (isDemo()) voltar({ ok: 'demo' })
   await assertAdmin()
