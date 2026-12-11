@@ -503,5 +503,6 @@ body:has(.app-shell),body:has(.login-page){background:var(--vv-marinho)}
 .vv-convite-janela{width:min(520px,100%);height:min(760px,92vh);display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#001121;border:1px solid var(--vv-linha);animation:vvCartao .4s cubic-bezier(.2,.8,.2,1) both}
 .vv-convite-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 20px;border-bottom:1px solid var(--vv-linha-fria);color:var(--vv-texto);font-weight:600}
 .vv-convite-fechar{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--vv-linha-fria);background:transparent;color:var(--vv-texto);cursor:pointer}
-.vv-convite-janela iframe{flex:1;width:100%;border:0;background:#001121}
+.vv-convite-corpo{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.vv-convite-corpo iframe{display:block;width:100%;height:820px;border:0;background:#001121}
 @media(prefers-reduced-motion:reduce){.vv-convite,.vv-convite-janela{animation:none!important}}

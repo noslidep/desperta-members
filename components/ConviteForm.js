@@ -27,7 +27,7 @@ export default function ConviteForm({ form, titulo, rotulo = 'Quero saber mais' 
           <span>{titulo}</span>
           <button type="button" className="vv-convite-fechar" onClick={() => setAberto(false)} aria-label="Fechar"><AppIcon name="close" size={20} /></button>
         </div>
-        <iframe src={form} title={`Formulário de interesse: ${titulo}`} />
+        <div className="vv-convite-corpo"><iframe src={form} title={`Formulário de interesse: ${titulo}`} /></div>
       </div>
     </div>, document.querySelector('.app-shell') || document.body)}
   </>
