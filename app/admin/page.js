@@ -21,7 +21,7 @@ export default async function Admin(){
 
     <section className="section grid grid-2">
       <div className="card card-pad">
-        <span className="eyebrow">V1.9 — Operacional</span>
+        <span className="eyebrow">Operacional</span>
         <h3 style={{color:'#071b3e'}}>Conteúdos, módulos e aulas</h3>
         <p className="muted">Cadastre e edite cursos, mentorias, imersões e outros conteúdos. Organize módulos, aulas, vídeos, materiais e a visibilidade da vitrine diretamente pelo painel.</p>
         <div className="actions"><Link prefetch={false} href="/admin/programas" className="btn btn-primary">Gerenciar conteúdos →</Link></div>
@@ -38,10 +38,12 @@ export default async function Admin(){
     <section className="section">
       <div className="card card-pad">
         <h3 style={{color:'#071b3e'}}>Próximas etapas</h3>
+        <p className="muted">Já no ar: uploads pelo painel, áudio do dia com IA, importação do Gestor, convites, PDFs carimbados com o nome da aluna e pausa por atraso.</p>
         <div className="list">
-          <div className="list-item"><div className="list-main"><strong>Uploads pelo painel</strong><span>Capas, PDFs e materiais enviados diretamente para o Supabase Storage, sem colar URLs manualmente.</span></div></div>
-          <div className="list-item"><div className="list-main"><strong>Relatórios</strong><span>Progresso, conclusão e engajamento por aluna.</span></div></div>
-          <div className="list-item"><div className="list-main"><strong>Automação de matrícula</strong><span>Compra aprovada libera o produto automaticamente.</span></div></div>
+          <div className="list-item"><div className="list-main"><strong>Relatórios por aluna</strong><span>Progresso, conclusão e último acesso de cada aluna, para saber quem está avançando e quem sumiu.</span></div></div>
+          <div className="list-item"><div className="list-main"><strong>Automação de matrícula</strong><span>Compra aprovada libera o programa sozinha. Hoje o acesso entra pela importação do Gestor ou manualmente.</span></div></div>
+          <div className="list-item"><div className="list-main"><strong>Importar as alunas do Gestor</strong><span>Aguardando conferir os atrasos com a Vanessa antes de importar, porque quem passa de 30 dias fica pausada.</span></div></div>
+          <div className="list-item"><div className="list-main"><strong>Vídeos protegidos</strong><span>Em avaliação: hoje as aulas estão no YouTube não listado, e quem tiver o link assiste fora da área.</span></div></div>
         </div>
       </div>
     </section>
