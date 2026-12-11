@@ -37,10 +37,18 @@ export default async function Admin(){
 
     <section className="section">
       <div className="card card-pad">
+        <span className="eyebrow">Acompanhamento</span>
+        <h3 style={{color:'#071b3e'}}>Relatórios por aluna</h3>
+        <p className="muted">Progresso, última atividade e quem esfriou ou nunca entrou, com botão para chamar no WhatsApp.</p>
+        <div className="actions"><Link prefetch={false} href="/admin/relatorios" className="btn btn-secondary">Abrir relatórios →</Link></div>
+      </div>
+    </section>
+
+    <section className="section">
+      <div className="card card-pad">
         <h3 style={{color:'#071b3e'}}>Próximas etapas</h3>
-        <p className="muted">Já no ar: uploads pelo painel, áudio do dia com IA, importação do Gestor, convites, PDFs carimbados com o nome da aluna e pausa por atraso.</p>
+        <p className="muted">Já no ar: relatórios por aluna, uploads pelo painel, áudio do dia com IA, importação do Gestor, convites, PDFs carimbados com o nome da aluna e pausa por atraso.</p>
         <div className="list">
-          <div className="list-item"><div className="list-main"><strong>Relatórios por aluna</strong><span>Progresso, conclusão e último acesso de cada aluna, para saber quem está avançando e quem sumiu.</span></div></div>
           <div className="list-item"><div className="list-main"><strong>Automação de matrícula</strong><span>Compra aprovada libera o programa sozinha. Hoje o acesso entra pela importação do Gestor ou manualmente.</span></div></div>
           <div className="list-item"><div className="list-main"><strong>Importar as alunas do Gestor</strong><span>Aguardando conferir os atrasos com a Vanessa antes de importar, porque quem passa de 30 dias fica pausada.</span></div></div>
           <div className="list-item"><div className="list-main"><strong>Vídeos protegidos</strong><span>Em avaliação: hoje as aulas estão no YouTube não listado, e quem tiver o link assiste fora da área.</span></div></div>

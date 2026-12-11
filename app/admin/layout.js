@@ -16,6 +16,7 @@ export default async function AdminLayout({ children }) {
         <Link prefetch={false} href="/admin/programas">Conteúdos & Acessos</Link>
         <Link prefetch={false} href="/admin/alunas">Alunas & Acessos</Link>
         <Link prefetch={false} href="/admin/audios">Áudios</Link>
+        <Link prefetch={false} href="/admin/relatorios">Relatórios</Link>
         <Link prefetch={false} href="/dashboard">Área da aluna →</Link>
       </nav>
     </header>

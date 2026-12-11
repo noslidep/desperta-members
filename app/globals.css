@@ -300,3 +300,13 @@
     transform:none!important;
   }
 }
+/* V1.36 Relatórios por aluna */
+.relatorio-filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.relatorio-tabela td{vertical-align:top}
+.relatorio-geral{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.relatorio-geral strong{color:#071b3e;font-size:16px}.relatorio-geral span{font-size:11px;color:#7b8799}
+.relatorio-programas{margin-top:8px;font-size:12px;color:#526078}
+.relatorio-programas summary{cursor:pointer;font-weight:800;color:#8a6a24}
+.relatorio-programa{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin-top:8px}
+.relatorio-programa .progress{grid-column:1/-1}
+.relatorio-acoes{display:flex;flex-direction:column;gap:6px;align-items:flex-start;min-width:170px}
