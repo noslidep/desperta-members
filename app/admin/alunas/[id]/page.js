@@ -3,6 +3,7 @@ import {notFound} from 'next/navigation'
 import {getStudentAccessAdmin} from '../../../../lib/data'
 import {saveStudentAccess,updateStudentProfile,sendStudentPasswordLink,deleteStudent} from '../actions'
 import DeleteStudentForm from '../../../../components/DeleteStudentForm'
+import {definirPausaManual} from '../importar/actions'
 
 function dateValue(value){
  if(!value)return''
@@ -22,7 +23,7 @@ export default async function StudentAccessPage({params,searchParams}){
  const qs=await searchParams
  const data=await getStudentAccessAdmin(id)
  if(!data)notFound()
- const {student,programs,enrollments}=data
+ const {student,programs,enrollments,financeiro}=data
  const byProgram=new Map(enrollments.map(e=>[e.program_id,e]))
  const activeCount=enrollments.filter(e=>['active','completed'].includes(e.status)&&(!e.expires_at||new Date(e.expires_at).getTime()>Date.now())).length
  return <div className="page">
@@ -51,6 +52,14 @@ export default async function StudentAccessPage({params,searchParams}){
     <div className="stat access-stat"><strong>{activeCount}</strong><span>conteúdos liberados agora</span></div>
    </div>
   </div>
+
+  <section className="section">
+   <div className="card form-card">
+    <span className="eyebrow">Pagamento</span><h3 style={{color:'#071b3e'}}>{financeiro?.pausado?'Acesso pausado por pendência':'Acesso liberado'}</h3>
+    <p className="muted">{financeiro?.pausado?'Ela entra na área, mas aulas e áudios ficam bloqueados.':'Aulas e áudios abertos conforme os acessos abaixo.'}{financeiro?.atraso_dias>0?` Atraso no Gestor: ${financeiro.atraso_dias} dia(s).`:''}{financeiro?.origem==='manual'?' Definido à mão.':financeiro?' Definido pela importação do Gestor.':''} A próxima importação do Gestor recalcula esta situação.</p>
+    <form action={definirPausaManual}><input type="hidden" name="student_id" value={student.id}/><input type="hidden" name="pausar" value={financeiro?.pausado?'0':'1'}/><button className="btn btn-secondary">{financeiro?.pausado?'Liberar agora':'Pausar agora'}</button></form>
+   </div>
+  </section>
 
   <form action={saveStudentAccess} className="section">
    <input type="hidden" name="student_id" value={student.id}/>

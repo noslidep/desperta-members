@@ -567,3 +567,11 @@ html{background:#001121}
 @media(max-width:720px){.vv-audio-passo{flex-direction:column;align-items:stretch}}
 .vv-audio-passo-botoes{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:720px){.vv-audio-passo-botoes>*{flex:1}}
+
+/* V1.31 — acesso pausado por pendência financeira */
+.vv-pausado{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;padding:26px 28px;margin-top:22px;border-color:var(--vv-linha)}
+.vv-pausado h3{margin:0 0 6px}
+.vv-pausado p{margin:0 0 16px;color:var(--vv-texto-2);line-height:1.6;max-width:62ch}
+.vv-pausado-icone{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--vv-linha);color:var(--vv-ouro,#c9a45c)}
+.vv-pausado-compacto{margin-top:0}
+@media (max-width:640px){.vv-pausado{grid-template-columns:1fr;padding:22px 20px}}

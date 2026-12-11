@@ -12,7 +12,7 @@ export default async function Students({searchParams}){
  const q=await searchParams
  const [rows,programs]=await Promise.all([getStudentsAdmin(),getAllProgramsAdmin()])
  return <div className="page">
-  <div className="section-head"><div><span className="eyebrow">Acessos</span><h3 style={{fontSize:30}}>Alunas</h3><p>Convide, altere e controle exatamente quais conteúdos cada aluna pode acessar.</p></div></div>
+  <div className="section-head"><div><span className="eyebrow">Acessos</span><h3 style={{fontSize:30}}>Alunas</h3><p>Convide, altere e controle exatamente quais conteúdos cada aluna pode acessar.</p></div><Link prefetch={false} className="btn btn-primary" href="/admin/alunas/importar">Importar do Gestor</Link></div>
   {q?.invited&&<div className="alert alert-success">Convite enviado. A aluna poderá criar a própria senha pelo link recebido.</div>}
   {q?.deleted&&<div className="alert alert-success">Aluna excluída da plataforma.</div>}
   {q?.bulk&&<div className="alert alert-success">Acessos das alunas selecionadas foram atualizados.</div>}
@@ -46,7 +46,7 @@ export default async function Students({searchParams}){
      {rows.map(r=><tr key={r.id}>
       <td><input type="checkbox" name="student_ids" value={r.id} aria-label={`Selecionar ${r.full_name||r.email}`}/></td>
       <td><strong>{r.full_name||'Sem nome'}</strong><div className="table-sub">{r.email}</div></td>
-      <td><div className="student-access-summary">{accessSummary(r.accesses)}</div></td>
+      <td><div className="student-access-summary">{accessSummary(r.accesses)}</div>{r.financeiro?.pausado?<span className="access-pill access-paused">Pausada por atraso</span>:r.financeiro?.atraso_dias>0?<span className="access-pill access-expired">{r.financeiro.atraso_dias} dia(s) de atraso</span>:null}</td>
       <td>{r.created_at?new Date(r.created_at).toLocaleDateString('pt-BR'):'—'}</td>
       <td><Link prefetch={false} className="btn btn-secondary btn-small" href={`/admin/alunas/${r.id}`}>Alterar / acessos →</Link></td>
      </tr>)}
