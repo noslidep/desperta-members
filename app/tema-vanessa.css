@@ -533,3 +533,35 @@ html{background:#001121}
   .app-shell .section-head:has(.vv-voltar-aula){flex-direction:column-reverse;align-items:flex-start;gap:0}
   .vv-voltar-aula{margin:0 0 6px}
 }
+
+/* ---------- V1.29 — Tarefas do áudio do dia ---------- */
+.vv-tarefas{margin-top:18px;padding-top:16px;border-top:1px solid var(--vv-linha)}
+.vv-audio-dia .vv-tarefas{grid-column:1/-1;margin-top:0}
+.vv-tarefas-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.vv-tarefas-head strong{font-size:15px;color:var(--vv-texto)}
+.vv-tarefas-head span{font-size:13px;color:var(--vv-texto-3);font-variant-numeric:tabular-nums}
+.vv-tarefas ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.vv-tarefa{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:48px;padding:11px 12px;border:1px solid transparent;border-radius:12px;background:rgba(255,255,255,.03);color:var(--vv-texto-2);font:inherit;font-size:15px;line-height:1.45;text-align:left;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.vv-tarefa:hover{background:rgba(255,255,255,.06);border-color:var(--vv-linha)}
+.vv-tarefa:focus-visible{outline:2px solid var(--vv-ouro);outline-offset:2px}
+.vv-tarefa-caixa{flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border:1.5px solid var(--vv-ouro);border-radius:7px;color:#001121;transition:background .18s ease,transform .18s cubic-bezier(.2,.8,.2,1)}
+.vv-tarefa.is-feita .vv-tarefa-caixa{background:var(--vv-ouro);transform:scale(1.06)}
+.vv-tarefa.is-feita .vv-tarefa-txt{color:var(--vv-texto-3);text-decoration:line-through;text-decoration-color:rgba(228,184,99,.55)}
+.vv-tarefas-fim{margin:12px 2px 0;font-family:var(--vv-titulo);font-style:italic;font-size:18px;color:var(--vv-ouro);animation:vvEntra .4s ease both}
+@media(prefers-reduced-motion:reduce){.vv-tarefa,.vv-tarefa-caixa{transition:none}.vv-tarefas-fim{animation:none}}
+
+/* Painel: formulário do áudio com IA */
+.vv-audio-passo{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 18px;margin-bottom:12px;border:1px dashed #c9d3e2;border-radius:14px;background:#f8fafc}
+.vv-audio-passo p{margin:4px 0 0;font-size:14px;color:#5b6b82}
+.vv-audio-passo strong{color:#071b3e}
+.vv-audio-status{margin:12px 0;padding:12px 14px;border-radius:12px;background:#eef4ff;color:#1d3a6b;font-size:14px}
+.vv-audio-status.is-busy::before{content:"";display:inline-block;width:12px;height:12px;margin-right:10px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:vvGira .8s linear infinite}
+@keyframes vvGira{to{transform:rotate(360deg)}}
+.vv-audio-tarefas-edit{display:grid;gap:8px}
+.vv-audio-tarefa-edit{display:flex;align-items:center;gap:10px}
+.vv-audio-tarefa-edit span{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#071b3e;color:#fff;font-weight:700;font-size:13px}
+.vv-audio-tarefa-edit input{flex:1}
+.vv-audio-transcricao{margin:4px 0 14px}
+.vv-audio-transcricao summary{cursor:pointer;font-weight:600;color:#071b3e;font-size:14px}
+.vv-audio-transcricao textarea{width:100%;margin-top:8px}
+@media(max-width:720px){.vv-audio-passo{flex-direction:column;align-items:stretch}}

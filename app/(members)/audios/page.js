@@ -1,4 +1,5 @@
 import AudioPlayer from '../../../components/AudioPlayer'
+import TarefasDoAudio from '../../../components/TarefasDoAudio'
 import { getAudios } from '../../../lib/data'
 
 const FUSO = 'America/Sao_Paulo'
@@ -18,6 +19,7 @@ export default async function Audios() {
       <h2>{ultimo.title}</h2>
       {ultimo.description && <p>{ultimo.description}</p>}
       <AudioPlayer audio={ultimo} destaque />
+      <TarefasDoAudio audio={ultimo} deHoje={ehHoje} />
     </article> : <div className="card empty">O primeiro áudio chega em breve. Assim que estiver no ar, aparece aqui.</div>}
 
     {anteriores.length > 0 && <section className="section">
