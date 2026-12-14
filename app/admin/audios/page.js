@@ -4,7 +4,7 @@ import { getAudiosAdmin } from '../../../lib/data'
 import { createAudio, updateAudio, setAudioStatus, deleteAudio, gerarComIA } from './actions'
 
 // A IA pode levar alguns segundos ouvindo o áudio.
-export const maxDuration = 60
+export const maxDuration = 300
 
 const MSG = { salvo: 'Alterações salvas.', publicado: 'Áudio publicado. Já aparece para as alunas.', oculto: 'Áudio escondido das alunas.', apagado: 'Áudio apagado.', demo: 'Modo demonstração: nada foi gravado.' }
 const hojeSP = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date())
