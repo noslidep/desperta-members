@@ -16,7 +16,7 @@ export default async function AdminAudios({ searchParams }) {
   const audios = await getAudiosAdmin()
   const editando = sp?.editar ? audios.find(a => a.id === sp.editar) || null : null
   return <div className="page">
-    <div className="section-head"><div><span className="eyebrow">Áudio do dia</span><h3 style={{ fontSize: 30 }}>Áudios</h3><p>Suba o áudio de hoje (pode ser o do WhatsApp). A IA sugere título, resumo e 3 tarefas; você revisa e publica. Ele aparece no Início das alunas e na lista de Áudios.</p></div></div>
+    <div className="section-head"><div><span className="eyebrow">Áudios</span><h3 style={{ fontSize: 30 }}>Pílula Desperta</h3><p>Suba o áudio de hoje (pode ser o do WhatsApp). A IA sugere título, resumo e 3 tarefas; você revisa e publica. Ele aparece no Início das alunas e na Pílula Desperta.</p></div></div>
     {sp?.erro && <div className="alert alert-error">{sp.erro}</div>}
     {sp?.ok && <div className="alert alert-success">{MSG[sp.ok] || 'Pronto.'}</div>}
 

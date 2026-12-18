@@ -92,9 +92,10 @@ export default async function Dashboard() {
 
     {audio && !pausada && <section className="card vv-audio-dia">
       <div className="vv-audio-dia-txt">
-        <span className="vv-audio-quando"><AppIcon name="headphones" size={16} />{audioDeHoje ? 'Áudio de hoje' : 'Último áudio'}</span>
+        <img src="/pilula-desperta.webp" alt="" width="64" height="64" className="vv-pilula-img vv-pilula-inicio" />
+        <span className="vv-audio-quando"><AppIcon name="pilula" size={16} />{audioDeHoje ? 'Pílula Desperta de hoje' : 'Última Pílula Desperta'}</span>
         <h3>{audio.title}</h3>
-        <Link prefetch={false} href="/audios" className="section-link">Todos os áudios <AppIcon name="arrow" size={16} /></Link>
+        <Link prefetch={false} href="/audios" className="section-link">Todas as pílulas <AppIcon name="arrow" size={16} /></Link>
       </div>
       <AudioPlayer audio={audio} destaque />
       <TarefasDoAudio audio={audio} compacto deHoje={audioDeHoje} />

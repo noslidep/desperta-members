@@ -24,7 +24,7 @@ function lerDuracao(file) {
 export function mensagemWhatsApp({ titulo, descricao, tarefas }) {
   const t = tarefas.filter(Boolean)
   return [
-    '*Áudio do dia* 🦅', '',
+    '*Pílula Desperta* 🦅', '',
     titulo ? `*${titulo}*` : '',
     descricao ? `\n${descricao}` : '',
     t.length ? `\n*Para hoje:*\n${t.map((x, i) => `${i + 1}. ${x}`).join('\n')}` : '',

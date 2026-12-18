@@ -575,3 +575,73 @@ html{background:#001121}
 .vv-pausado-icone{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--vv-linha);color:var(--vv-ouro,#c9a45c)}
 .vv-pausado-compacto{margin-top:0}
 @media (max-width:640px){.vv-pausado{grid-template-columns:1fr;padding:22px 20px}}
+
+/* ---------- V1.41 Desperta IA ---------- */
+.vv-dia .section-head{align-items:flex-end}
+.vv-dia-grupo{margin-top:26px}
+.vv-dia-grupo-topo{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.vv-dia-grupo-topo img{flex:none;width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.vv-dia-grupo-topo h2{font-family:var(--vv-titulo);font-style:italic;font-weight:400;font-size:28px;line-height:1.1;margin:0;color:var(--vv-texto)}
+.vv-dia-grupo-topo p{margin:3px 0 0;color:var(--vv-texto-2);font-size:14px;line-height:1.5}
+.vv-dia-atividades{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.vv-dia-atividade{position:relative;display:flex;flex-direction:column;gap:5px;padding:16px 44px 16px 18px;border-radius:16px;border:1px solid var(--vv-linha-fria);background:var(--vv-superficie);color:var(--vv-texto);transition:border-color .2s,background .2s,transform .2s}
+.vv-dia-atividade strong{font-size:16px}
+.vv-dia-atividade span{color:var(--vv-texto-2);font-size:13px;line-height:1.5}
+.vv-dia-atividade .vv-dia-seta{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--vv-ouro)}
+.vv-dia-atividade:hover{border-color:var(--vv-ouro);background:rgba(228,184,99,.06)}
+.vv-dia-atividade:focus-visible,.vv-dia-menu a:focus-visible,.vv-dia-link:focus-visible,.vv-dia-exemplo:focus-visible{outline:3px solid rgba(228,184,99,.7);outline-offset:3px}
+.vv-dia-como{margin-top:30px;padding:4px 20px}
+.vv-dia-como summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:14px 0;font-weight:600;list-style:none}
+.vv-dia-como summary::-webkit-details-marker{display:none}
+.vv-dia-como[open] .vv-faq-seta{transform:rotate(90deg)}
+.vv-dia-como ol{margin:0 0 10px;padding-left:20px;color:var(--vv-texto-2);line-height:1.65}
+.vv-dia-como p{margin:0 0 16px;font-size:14px}
+.vv-dia-layout{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px;align-items:start;max-width:1040px}
+.vv-dia-lado h2{font-size:26px}
+.vv-dia-lado .vv-dia-grupo-topo img{width:56px;height:56px}
+.vv-dia-menu{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.vv-dia-menu a{padding:12px 15px;border-radius:12px;border:1px solid var(--vv-linha-fria);color:var(--vv-texto-2);font-size:15px}
+.vv-dia-menu a:hover{color:var(--vv-texto);border-color:var(--vv-linha)}
+.vv-dia-menu a[aria-current=page]{background:var(--vv-ouro-grad);color:var(--vv-marinho);border-color:transparent;font-weight:700}
+.vv-dia-form .vv-titulo-pagina{outline:none}
+.vv-dia-form>p.muted{margin:0 0 6px}
+.app-shell .vv-dia .field label{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:var(--vv-texto);line-height:1.4}
+.app-shell .vv-dia .field textarea{resize:vertical;line-height:1.5;font-size:16px}
+.app-shell .vv-dia .field{margin-top:16px}
+.vv-dia-dica{display:block;color:var(--vv-texto-3);font-size:13px}
+.vv-dia-exemplo,.vv-dia-link{background:none;border:0;padding:6px 0;color:var(--vv-ouro);font-size:14px;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.vv-dia-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;white-space:nowrap}
+.vv-dia-acoes{align-items:center;margin-top:18px}
+.vv-dia-acoes .btn-primary{flex:1 1 220px;min-height:48px}
+.vv-dia-acoes .btn-secondary{min-height:48px}
+.vv-dia-status{min-height:22px;margin:12px 0 0;color:#9fe0c4;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.vv-dia-status.erro{color:#f2c27a}
+.vv-dia-status a{color:var(--vv-ouro);text-decoration:underline}
+.vv-dia-dialogo{width:min(520px,94vw);max-height:90dvh;overflow:auto;border:1px solid var(--vv-linha);border-radius:20px;padding:24px;background:#071a2f;color:var(--vv-texto)}
+.vv-dia-dialogo::backdrop{background:rgba(0,17,33,.8);backdrop-filter:blur(4px)}
+.vv-dia-dialogo-topo{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vv-dia-dialogo h2{font-family:var(--vv-titulo);font-style:italic;font-weight:400;font-size:28px;margin:0}
+.vv-dia-check{display:flex;align-items:center;gap:10px;margin:18px 0 4px;font-weight:600}
+.vv-dia-check input{width:20px;height:20px;accent-color:var(--vv-ouro)}
+@media(max-width:860px){
+ .vv-dia-layout{grid-template-columns:1fr;gap:6px}
+ .vv-dia-menu{flex-direction:row;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+ .vv-dia-menu a{padding:9px 13px;font-size:14px}
+}
+@media(max-width:720px){
+ .vv-dia .section-head{flex-direction:column;align-items:stretch}
+ .vv-dia-grupo-topo img{width:56px;height:56px}
+ .vv-dia-grupo-topo h2{font-size:24px}
+ .vv-dia-atividades{grid-template-columns:1fr;gap:8px}
+ .vv-dia-acoes .btn{width:100%;flex:1 1 100%}
+ .vv-dia-acoes .vv-dia-link{margin:0 auto}
+}
+@media(prefers-reduced-motion:reduce){.vv-dia-atividade{transition:none}}
+.vv-dia button.vv-voltar{background:none;border:0;padding:0;font:inherit;font-size:14px;cursor:pointer}
+
+/* ---------- V1.41 Pílula Desperta (imagem) ---------- */
+.vv-pilula-img{flex:none;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))}
+.vv-pilula-topo{justify-content:flex-start;align-items:center;gap:18px}
+.vv-pilula-topo .vv-pilula-img{width:88px;height:88px}
+.vv-pilula-inicio{display:block;width:64px;height:64px;margin:-4px 0 6px -4px}
+@media(max-width:720px){.vv-pilula-topo{flex-direction:row;align-items:center;gap:12px}.vv-pilula-topo .vv-pilula-img{width:64px;height:64px}.vv-pilula-inicio{width:52px;height:52px}}
