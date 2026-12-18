@@ -645,3 +645,8 @@ html{background:#001121}
 .vv-pilula-topo .vv-pilula-img{width:88px;height:88px}
 .vv-pilula-inicio{display:block;width:64px;height:64px;margin:-4px 0 6px -4px}
 @media(max-width:720px){.vv-pilula-topo{flex-direction:row;align-items:center;gap:12px}.vv-pilula-topo .vv-pilula-img{width:64px;height:64px}.vv-pilula-inicio{width:52px;height:52px}}
+/* V1.42 atalhos de IA */
+.vv-dia-atalhos{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--vv-linha-fria)}
+.vv-dia-atalhos span{color:var(--vv-texto-2);font-size:14px;margin-right:4px}
+.vv-dia-atalhos .btn{min-height:42px;padding:9px 14px}
+@media(max-width:720px){.vv-dia-atalhos span{width:100%}.vv-dia-atalhos .btn{flex:1 1 0}}
