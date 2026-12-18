@@ -13,7 +13,7 @@ export default async function Audios() {
   const ehHoje = ultimo?.published_on === hojeSP()
 
   return <div className="page vv-audios">
-    <div className="section-head"><div><h1 className="vv-titulo-pagina">Pílula Desperta</h1><p>Alguns minutos com a Vanessa para começar o dia com direção. Ouça no seu ritmo.</p></div></div>
+    <div className="section-head vv-pilula-topo"><img src="/pilula-desperta.webp" alt="" width="88" height="88" className="vv-pilula-img" /><div><h1 className="vv-titulo-pagina">Pílula Desperta</h1><p>Alguns minutos com a Vanessa para começar o dia com direção. Ouça no seu ritmo.</p></div></div>
 
     {pausada ? <AcessoPausado compacto /> : ultimo ? <article className="card vv-audio-hoje">
       <span className="vv-audio-quando">{ehHoje ? 'Hoje' : dataLonga(ultimo.published_on)}</span>

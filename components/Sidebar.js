@@ -10,7 +10,7 @@ import AppIcon from './AppIcon'
 const items = [
   ['/dashboard', 'home', 'Início', 'Início'],
   ['/programas', 'play', 'Meus programas', 'Programas'],
-  ['/audios', 'headphones', 'Pílula Desperta', 'Pílula'],
+  ['/audios', 'pilula', 'Pílula Desperta', 'Pílula'],
   ['/desperta-ia', 'ia', 'Desperta IA', 'Desperta IA'],
   ['/eventos', 'sparkles', 'Eventos', 'Eventos'],
   ['/agenda', 'calendar', 'Agenda'],
