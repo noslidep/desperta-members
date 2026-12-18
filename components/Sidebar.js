@@ -11,6 +11,7 @@ const items = [
   ['/dashboard', 'home', 'Início', 'Início'],
   ['/programas', 'play', 'Meus programas', 'Programas'],
   ['/audios', 'headphones', 'Áudio do dia', 'Áudios'],
+  ['/desperta-ia', 'ia', 'Desperta IA', 'Desperta IA'],
   ['/eventos', 'sparkles', 'Eventos', 'Eventos'],
   ['/agenda', 'calendar', 'Agenda'],
   ['/materiais', 'materials', 'Materiais'],

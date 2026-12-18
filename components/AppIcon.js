@@ -25,6 +25,8 @@ export default function AppIcon({ name, size = 22, strokeWidth = 1.6, className 
     award: <><circle cx="12" cy="9" r="5.5" /><circle cx="12" cy="9" r="2.6" {...OURO} /><path d="M8.6 13.4 7.5 21l4.5-2.5 4.5 2.5-1.1-7.6" /></>,
     support: balao,
     chat: balao,
+    // V1.41 Desperta IA: brilho de quatro pontas + estrela pequena dourada
+    ia: <><path d="M10 3.5c.6 3.9 2.4 5.7 6.3 6.3-3.9.6-5.7 2.4-6.3 6.3-.6-3.9-2.4-5.7-6.3-6.3 3.9-.6 5.7-2.4 6.3-6.3Z" /><path d="M17.5 14.5c.3 1.8 1.1 2.6 2.9 2.9-1.8.3-2.6 1.1-2.9 2.9-.3-1.8-1.1-2.6-2.9-2.9 1.8-.3 2.6-1.1 2.9-2.9Z" {...OURO} /></>,
     user: <><circle cx="12" cy="8" r="4" {...OURO} /><path d="M4.5 21a7.5 7.5 0 0 1 15 0" /></>,
     more: <><circle cx="5.5" cy="12" r="1.5" {...OURO} /><circle cx="12" cy="12" r="1.5" /><circle cx="18.5" cy="12" r="1.5" /></>,
     logout: <><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4" /><path d="m15 8 4 4-4 4" /><path d="M19 12H9" /></>,
