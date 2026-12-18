@@ -1,10 +1,11 @@
 'use client'
 
-// V1.41 — Desperta IA: monta o pedido para o ChatGPT no próprio navegador da aluna.
+// V1.41 — Desperta IA: monta o pedido para a IA da aluna no próprio navegador dela.
+// V1.42 — texto neutro: "Copiar pedido" serve para qualquer IA; atalhos abrem ChatGPT/Claude com o texto pronto.
 // Nada é enviado à área de membros; o cadastro do negócio fica só neste aparelho (opcional).
 import { useEffect, useRef, useState } from 'react'
 import AppIcon from './AppIcon'
-import { ASSISTENTES, ATIVIDADES, CAMPOS_NEGOCIO, EXEMPLO_NEGOCIO, montarComando } from '../lib/desperta-ia'
+import { ASSISTENTES, ATIVIDADES, CAMPOS_NEGOCIO, EXEMPLO_NEGOCIO, IAS, montarComando } from '../lib/desperta-ia'
 
 const CHAVE = 'vanessa.despertaIA.v3'
 const LIMITE_LINK = 6000 // acima disso o comando vai só pela cópia
@@ -78,16 +79,17 @@ export default function DespertaIA({ nome }) {
     mudou()
   }
 
-  async function enviar(abrir, e) {
+  // ia = null: só copia (serve para qualquer IA). ia = item de IAS: copia e abre essa IA com o pedido escrito.
+  async function enviar(ia, e) {
     const form = e.currentTarget.form
     if (!negocio.trim() || !contexto.trim()) { form.reportValidity(); return }
-    // A cópia começa e a aba do ChatGPT abre antes de qualquer espera:
+    // A cópia começa e a aba abre antes de qualquer espera:
     // o iPhone bloqueia janelas abertas depois de um await, e o Chrome só copia com a página em foco.
     const copia = copiar(comando, resultado.current)
     let aba = null
-    if (abrir) {
-      const url = 'https://chatgpt.com/?q=' + encodeURIComponent(comando)
-      aba = window.open(url.length <= LIMITE_LINK ? url : 'https://chatgpt.com/', '_blank')
+    if (ia) {
+      const url = ia.link + encodeURIComponent(comando)
+      aba = window.open(url.length <= LIMITE_LINK ? url : ia.inicio, '_blank')
       if (aba) aba.opener = null
     }
     const ok = await copia
@@ -96,9 +98,9 @@ export default function DespertaIA({ nome }) {
     setStatus({
       ok,
       texto: ok
-        ? (abrir ? 'Pedido copiado e ChatGPT aberto. Se o texto não aparecer lá, cole na conversa e envie.' : 'Pedido copiado. Cole na conversa do ChatGPT e envie.')
-        : 'Não consegui copiar sozinha. Copie o texto selecionado abaixo e cole no ChatGPT.',
-      link: abrir && !aba
+        ? (ia ? `Pedido copiado e ${ia.nome} aberto. Se o texto não aparecer lá, cole na conversa e envie.` : 'Pedido copiado. Cole na conversa da IA que você usa e envie.')
+        : 'Não consegui copiar sozinha. Copie o texto selecionado abaixo e cole na sua IA.',
+      ia: ia && !aba ? ia : null
     })
   }
 
@@ -126,7 +128,7 @@ export default function DespertaIA({ nome }) {
     {!atividade ? <>
       <div className="section-head"><div>
         <h1 className="vv-titulo-pagina">Desperta <span className="texto-ouro">IA</span></h1>
-        <p>{nome ? `${nome}, qual` : 'Qual'} é o seu foco hoje? Escolha uma assistente e ela prepara o seu pedido para o ChatGPT.</p>
+        <p>{nome ? `${nome}, qual` : 'Qual'} é o seu foco hoje? Escolha uma assistente e ela prepara o seu pedido para a IA que você usa.</p>
       </div>
         <button type="button" className="btn btn-secondary" onClick={abrirCadastro}><AppIcon name="user" size={18} />{temCadastro ? 'Editar meu negócio' : 'Cadastrar meu negócio'}</button>
       </div>
@@ -148,10 +150,11 @@ export default function DespertaIA({ nome }) {
         <ol>
           <li>Escolha uma atividade. Se cadastrar seu negócio, ele já vem preenchido em todas.</li>
           <li>Conte a situação sem identificar a cliente: nada de nomes ou telefones.</li>
-          <li>Toque em <strong>Abrir no ChatGPT</strong>. O pedido vai pronto e também fica copiado: se não aparecer lá, é só colar e enviar.</li>
-          <li>Revise a resposta e adapte à sua realidade. Você pode continuar a conversa na sua conta do ChatGPT.</li>
+          <li>Toque em <strong>Copiar pedido</strong> e cole na conversa da sua IA. Funciona no ChatGPT, Gemini, Claude ou na IA que você já usa. Se ainda não usa nenhuma, comece pelo ChatGPT, que é gratuito.</li>
+          <li>Usa ChatGPT ou Claude? Toque no atalho com o nome dela: a conversa já abre com o pedido escrito.</li>
+          <li>Revise a resposta e adapte à sua realidade. Você pode continuar a conversa com a IA.</li>
         </ol>
-        <p className="muted">O pedido é montado aqui no seu aparelho. Você decide o que enviar ao ChatGPT.</p>
+        <p className="muted">O pedido é montado aqui no seu aparelho. Você decide o que enviar à sua IA.</p>
       </details>
     </> : <>
       <button type="button" className="vv-voltar" onClick={() => { location.hash = '' }}><AppIcon name="chevronLeft" size={16} />Todas as assistentes</button>
@@ -195,14 +198,17 @@ export default function DespertaIA({ nome }) {
           </div>
 
           <div className="actions vv-dia-acoes">
-            <button type="button" className="btn btn-primary" onClick={e => enviar(true, e)}>Abrir no ChatGPT<AppIcon name="arrow" size={17} /></button>
-            <button type="button" className="btn btn-secondary" onClick={e => enviar(false, e)}>Só copiar</button>
+            <button type="button" className="btn btn-primary" onClick={e => enviar(null, e)}>Copiar pedido</button>
             <button type="button" className="vv-dia-link" onClick={() => setMostrarTexto(v => !v)}>{mostrarTexto ? 'Esconder o pedido' : 'Ver o pedido'}</button>
+          </div>
+          <div className="vv-dia-atalhos">
+            <span>Ou abra já com o pedido escrito:</span>
+            {IAS.map(ia => <button key={ia.nome} type="button" className="btn btn-secondary" onClick={e => enviar(ia, e)}>{ia.nome}<AppIcon name="arrow" size={16} /></button>)}
           </div>
 
           <p role="status" className={`vv-dia-status ${status && !status.ok ? 'erro' : ''}`}>
             {status?.texto}
-            {status?.link && <> <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Abrir o ChatGPT</a></>}
+            {status?.ia && <> <a href={status.ia.inicio} target="_blank" rel="noopener noreferrer">Abrir o {status.ia.nome}</a></>}
           </p>
         </form>
       </div>
