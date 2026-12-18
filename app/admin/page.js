@@ -47,7 +47,7 @@ export default async function Admin(){
     <section className="section">
       <div className="card card-pad">
         <h3 style={{color:'#071b3e'}}>Próximas etapas</h3>
-        <p className="muted">Já no ar: relatórios por aluna, uploads pelo painel, áudio do dia com IA, importação do Gestor, convites, PDFs carimbados com o nome da aluna e pausa por atraso.</p>
+        <p className="muted">Já no ar: relatórios por aluna, uploads pelo painel, Pílula Desperta (áudio) com IA, importação do Gestor, convites, PDFs carimbados com o nome da aluna e pausa por atraso.</p>
         <div className="list">
           <div className="list-item"><div className="list-main"><strong>Automação de matrícula</strong><span>Compra aprovada libera o programa sozinha. Hoje o acesso entra pela importação do Gestor ou manualmente.</span></div></div>
           <div className="list-item"><div className="list-main"><strong>Importar as alunas do Gestor</strong><span>Aguardando conferir os atrasos com a Vanessa antes de importar, porque quem passa de 30 dias fica pausada.</span></div></div>
